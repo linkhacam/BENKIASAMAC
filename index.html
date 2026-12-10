@@ -5,329 +5,1101 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Beyond the Desert — World Archive</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
 
 :root {
-  --bg:#090d13; --panel:#111923; --gold:#c6a66a;
-  --muted:#a7a49b; --line:#34332d; --white:#eee9dc;
+  --bg:#090d13;
+  --panel:#111923;
+  --gold:#c6a66a;
+  --text:#eee9dc;
+  --muted:#aaa69b;
+  --line:#34332d;
+  --heading-font:'Cinzel',serif;
+  --body-font:'Inter',sans-serif;
 }
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,sans-serif}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--body-font);
+}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 header{
- position:fixed;z-index:10;top:0;left:0;width:100%;
- display:flex;align-items:center;justify-content:space-between;
- padding:20px 5%;background:#090d13eF;border-bottom:1px solid #ffffff15;
- backdrop-filter:blur(12px)
+  position:sticky;top:0;z-index:10;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:15px;padding:18px 5%;
+  background:#090d13ed;border-bottom:1px solid #ffffff20;
 }
-.logo{font:600 19px Cinzel;color:var(--gold);letter-spacing:3px}
-nav{display:flex;gap:25px;align-items:center}
-nav button{background:none;border:0;color:#d3cbbb;font-size:12px;letter-spacing:1px}
-nav button:hover,nav button.active{color:var(--gold)}
-.admin-btn{border:1px solid var(--gold);padding:10px 15px!important}
+.logo{
+  color:var(--gold);font-family:var(--heading-font);
+  letter-spacing:3px;font-size:18px;
+}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav button{
+  color:var(--text);background:none;border:0;
+  font-size:11px;letter-spacing:1px;
+}
+nav button:hover{color:var(--gold)}
+.admin-button{
+  border:1px solid var(--gold);padding:10px 14px;
+}
 .hero{
- min-height:750px;padding:180px 9% 100px;display:flex;align-items:center;
- background:linear-gradient(90deg,#090d13 0%,#090d13c9 45%,#090d1340 100%),
- url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2000&q=85') center/cover;
+  min-height:650px;display:flex;align-items:center;
+  padding:100px 9%;
+  background:
+  linear-gradient(90deg,#090d13 0%,#090d13d9 45%,#090d1340 100%),
+  url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2000&q=85') center/cover;
 }
 .hero-content{max-width:650px}
 .eyebrow{color:var(--gold);letter-spacing:5px;font-size:11px}
-h1,h2,h3{font-family:Cinzel,serif;font-weight:500}
-h1{font-size:clamp(42px,7vw,82px);line-height:1.08;margin:25px 0}
-.hero p{color:#c0b9aa;line-height:1.9;max-width:560px}
-.gold-btn{background:var(--gold);border:0;padding:14px 24px;color:#101318;letter-spacing:1px;font-weight:600;margin-top:20px}
-main{min-height:70vh}
-.section{padding:90px 8%;max-width:1500px;margin:auto}
-.section-head{border-bottom:1px solid var(--line);padding-bottom:25px;margin-bottom:35px}
-.section-head h2{font-size:34px;margin:0 0 12px}
-.section-head p{color:var(--muted);line-height:1.7}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
-.card{background:var(--panel);border:1px solid #ffffff12;transition:.25s;overflow:hidden}
-.card:hover{transform:translateY(-5px);border-color:#c6a66a88}
-.card img{width:100%;height:220px;object-fit:cover;background:#202833}
-.card-body{padding:22px}
-.card h3{color:var(--gold);font-size:19px;margin:0 0 12px}
-.card p{color:var(--muted);font-size:13px;line-height:1.7}
+h1,h2,h3{font-family:var(--heading-font);font-weight:500}
+.hero h1{font-size:clamp(45px,7vw,85px);line-height:1.1;margin:25px 0}
+.hero p{color:#c5beaf;line-height:1.9;max-width:560px}
+.gold-button{
+  background:var(--gold);color:#111;border:0;
+  padding:14px 24px;margin-top:18px;letter-spacing:1px;
+}
+.section{padding:75px 8%;max-width:1500px;margin:auto}
+.section-heading{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:30px}
+.section-heading h2{font-size:34px;margin:12px 0}
+.section-heading p{color:var(--muted);line-height:1.8}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:var(--panel);border:1px solid #ffffff18;overflow:hidden;cursor:pointer}
+.card img{width:100%;height:220px;object-fit:cover;display:block}
+.card-body{padding:20px}
+.card h3{color:var(--gold);font-size:19px}
+.card p{font-size:13px;line-height:1.7;color:var(--muted)}
+.page{min-height:65vh}
+.hidden{display:none!important}
 .detail{max-width:850px;margin:auto}
 .detail img{width:100%;max-height:480px;object-fit:cover;margin:25px 0}
-.detail p{line-height:2;color:#c7c1b5;white-space:pre-wrap}
-.back{background:none;border:1px solid var(--line);color:var(--gold);padding:10px 18px;margin-bottom:25px}
-footer{padding:45px 8%;border-top:1px solid var(--line);color:#777;text-align:center;font-size:11px;letter-spacing:2px}
-.shop{text-align:center;padding:140px 20px}
+.detail p{white-space:pre-wrap;line-height:2;color:#c7c1b5}
+.back-button{
+  padding:10px 16px;background:none;color:var(--gold);
+  border:1px solid var(--line);margin-bottom:20px;
+}
+.shop{text-align:center;padding:130px 20px}
 .shop h2{font-size:42px;color:var(--gold)}
 .shop p{letter-spacing:5px;color:var(--muted)}
-.hidden{display:none!important}
-#adminPanel{background:#0d131c;min-height:100vh;padding:120px 7% 70px}
-.admin-grid{display:grid;grid-template-columns:220px 1fr;gap:35px}
-.admin-side button{display:block;width:100%;text-align:left;padding:14px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--muted)}
-.admin-side button:hover{color:var(--gold)}
-.admin-content{background:var(--panel);padding:30px;border:1px solid var(--line)}
-.field{margin:15px 0}
-.field label{display:block;color:var(--gold);font-size:12px;margin-bottom:8px}
-.field input,.field textarea,.field select{
- width:100%;padding:12px;background:#080d13;color:white;border:1px solid var(--line);outline:none
+footer{
+  padding:40px;text-align:center;border-top:1px solid var(--line);
+  color:#777;font-size:11px;letter-spacing:2px;
 }
-.field textarea{min-height:130px;resize:vertical}
-.action{background:var(--gold);border:0;padding:10px 16px;color:#111;margin:5px 5px 5px 0}
+
+/* ADMIN */
+#adminPanel{
+  min-height:100vh;background:#0b1119;padding:45px 5%;
+}
+.admin-top{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;flex-wrap:wrap;
+  border-bottom:1px solid var(--line);padding-bottom:25px;
+}
+.admin-layout{
+  display:grid;grid-template-columns:230px 1fr;
+  gap:25px;margin-top:30px;
+}
+.admin-menu button{
+  display:block;width:100%;text-align:left;
+  padding:15px;background:none;border:0;
+  color:var(--muted);border-bottom:1px solid var(--line);
+}
+.admin-menu button:hover{color:var(--gold)}
+.admin-content{
+  background:var(--panel);border:1px solid var(--line);
+  padding:28px;min-width:0;
+}
+.admin-content h2{margin-top:0}
+.field{margin:18px 0}
+.field label{
+  display:block;color:var(--gold);
+  font-size:12px;margin-bottom:8px;
+}
+.field input,.field textarea,.field select{
+  width:100%;padding:12px;background:#080d13;
+  color:white;border:1px solid var(--line);
+}
+.field textarea{min-height:110px;resize:vertical}
+.action{
+  background:var(--gold);color:#111;border:0;
+  padding:11px 16px;margin:5px 5px 5px 0;
+}
+.secondary{
+  background:transparent;color:var(--gold);
+  border:1px solid var(--gold);padding:10px 15px;
+}
 .danger{background:#743d38;color:white}
-.item-row{padding:15px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}
-.small{font-size:12px;color:var(--muted)}
-@media(max-width:750px){
- header{padding:15px 4%;flex-wrap:wrap;gap:15px}
- nav{gap:12px;overflow:auto;width:100%;padding-bottom:5px}
- nav button{white-space:nowrap;font-size:10px}
- .hero{min-height:650px;padding:170px 7% 80px}
- .admin-grid{grid-template-columns:1fr}
- .admin-side{display:grid;grid-template-columns:1fr 1fr}
- .section{padding:65px 6%}
+.item-row{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;padding:14px 0;border-bottom:1px solid var(--line);
+}
+.small{font-size:12px;color:var(--muted);line-height:1.7}
+.preview-box{
+  border:1px dashed var(--gold);padding:20px;margin:20px 0;
+}
+.status-draft{color:#e8c477}
+.status-live{color:#9acb9b}
+.image-preview{
+  max-width:100%;max-height:230px;object-fit:contain;
+  display:block;margin-top:12px;
+}
+footer{margin-top:0}
+
+@media(max-width:760px){
+  header{padding:15px}
+  nav{gap:12px}
+  .hero{min-height:550px;padding:70px 7%}
+  .section{padding:55px 6%}
+  .admin-layout{grid-template-columns:1fr}
+  .admin-menu{display:grid;grid-template-columns:1fr 1fr}
+  .admin-content{padding:18px}
 }
 </style>
 </head>
+
 <body>
 
-<header>
- <div class="logo">BEYOND THE DESERT</div>
- <nav id="navigation">
-  <button class="active" onclick="showPage('home',this)">TRANG CHỦ</button>
-  <button onclick="showPage('characters',this)">NHÂN VẬT</button>
-  <button onclick="showPage('creatures',this)">QUÁI VẬT CỔ</button>
-  <button onclick="showPage('history',this)">LỊCH SỬ</button>
-  <button onclick="showPage('map',this)">MAP</button>
-  <button onclick="showPage('shop',this)">SHOP</button>
-  <button class="admin-btn" onclick="openAdmin()">QUẢN TRỊ</button>
- </nav>
+<header id="siteHeader">
+  <div class="logo" id="siteLogo">BEYOND THE DESERT</div>
+  <nav id="mainNav"></nav>
 </header>
 
 <main id="publicSite">
- <section id="home" class="page">
-  <div class="hero">
-   <div class="hero-content">
-    <div class="eyebrow">AN ANCIENT WORLD • A LOST TRUTH</div>
-    <h1>BEYOND<br>THE DESERT</h1>
-    <p>
-     Có những bí mật đã ngủ yên dưới lớp cát hàng nghìn năm.
-     Một hành trình bắt đầu từ sa mạc, nơi những dấu tích cổ xưa
-     dẫn lối đến sự thật nằm ngoài thế giới mà con người từng biết.
-    </p>
-    <button class="gold-btn" onclick="showPage('characters')">KHÁM PHÁ THẾ GIỚI</button>
-   </div>
-  </div>
-  <section class="section">
-   <div class="section-head">
-    <div class="eyebrow">THE WORLD ARCHIVE</div>
-    <h2>Kho lưu trữ thế giới</h2>
-    <p>Một nơi ghi chép những con người, sinh vật, vùng đất và dấu tích
-    của một nền văn minh đã bị thời gian vùi lấp.</p>
-   </div>
-   <div class="cards" id="featuredCards"></div>
-  </section>
- </section>
+  <section id="homePage" class="page">
+    <div class="hero" id="heroSection">
+      <div class="hero-content">
+        <div class="eyebrow" id="heroEyebrow">AN ANCIENT WORLD • A LOST TRUTH</div>
+        <h1 id="heroTitle">BEYOND<br>THE DESERT</h1>
+        <p id="heroDescription">
+          Có những bí mật đã ngủ yên dưới lớp cát hàng nghìn năm.
+          Một hành trình bắt đầu từ sa mạc, nơi những dấu tích cổ xưa
+          dẫn lối đến sự thật nằm ngoài thế giới mà con người từng biết.
+        </p>
+        <button class="gold-button" id="heroButton" onclick="showPage('characters')">
+          KHÁM PHÁ THẾ GIỚI
+        </button>
+      </div>
+    </div>
 
- <section id="characters" class="page section hidden"></section>
- <section id="creatures" class="page section hidden"></section>
- <section id="history" class="page section hidden"></section>
- <section id="map" class="page section hidden"></section>
- <section id="shop" class="page hidden">
-  <div class="shop">
-   <div class="eyebrow">BEYOND THE DESERT COLLECTION</div>
-   <h2>THE SHOP</h2>
-   <p>ĐANG CẬP NHẬT</p>
-  </div>
- </section>
- <section id="detail" class="page section hidden"></section>
+    <section class="section">
+      <div class="section-heading">
+        <div class="eyebrow">THE WORLD ARCHIVE</div>
+        <h2 id="introTitle">Kho lưu trữ thế giới</h2>
+        <p id="introDescription">
+          Một nơi ghi chép những con người, sinh vật, vùng đất
+          và dấu tích của một nền văn minh đã bị thời gian vùi lấp.
+        </p>
+      </div>
+      <div class="cards" id="featuredCards"></div>
+    </section>
+  </section>
+
+  <section id="categoryPage" class="page section hidden"></section>
+  <section id="detailPage" class="page section hidden"></section>
+
+  <section id="shopPage" class="page hidden">
+    <div class="shop">
+      <div class="eyebrow">BEYOND THE DESERT COLLECTION</div>
+      <h2>THE SHOP</h2>
+      <p>ĐANG CẬP NHẬT</p>
+    </div>
+  </section>
 </main>
 
+<footer id="siteFooter">BEYOND THE DESERT — THE WORLD ARCHIVE</footer>
+
 <section id="adminPanel" class="hidden">
- <div class="section-head">
-  <div class="eyebrow">WORLD ARCHIVE MANAGEMENT</div>
-  <h2>Quản trị nội dung</h2>
-  <p class="small">Bản lưu trữ hiện tại được lưu trên trình duyệt này.</p>
-  <button class="back" onclick="closeAdmin()">← QUAY LẠI WEBSITE</button>
- </div>
- <div class="admin-grid">
-  <aside class="admin-side">
-    <button onclick="adminTab('appearance')">Chỉnh sửa giao diện</button>
-    <button onclick="adminTab('history')">Lịch sử phiên bản</button>
-   <button onclick="adminTab('entries')">Quản lý nội dung</button>
-   <button onclick="adminTab('categories')">Quản lý danh mục</button>
-   <button onclick="adminTab('create')">Tạo nội dung mới</button>
-  </aside>
-  <div class="admin-content" id="adminContent"></div>
- </div>
+  <div class="admin-top">
+    <div>
+      <div class="eyebrow">WORLD ARCHIVE MANAGEMENT</div>
+      <h2>TRUNG TÂM QUẢN TRỊ</h2>
+      <p class="small">Chỉnh sửa website, lưu bản nháp và xuất bản khi sẵn sàng.</p>
+    </div>
+    <div>
+      <button class="secondary" onclick="previewDraft()">XEM TRƯỚC BẢN NHÁP</button>
+      <button class="action" onclick="publishDraft()">PUBLISH</button>
+      <button class="secondary" onclick="closeAdmin()">VỀ WEBSITE</button>
+    </div>
+  </div>
+
+  <div class="admin-layout">
+    <aside class="admin-menu">
+      <button onclick="adminTab('appearance')">Giao diện & Trang chủ</button>
+      <button onclick="adminTab('content')">Quản lý nội dung</button>
+      <button onclick="adminTab('categories')">Danh mục</button>
+      <button onclick="adminTab('navigation')">Thanh điều hướng</button>
+      <button onclick="adminTab('history')">Trạng thái xuất bản</button>
+    </aside>
+    <div class="admin-content" id="adminContent"></div>
+  </div>
 </section>
 
-<footer>BEYOND THE DESERT — THE WORLD ARCHIVE</footer>
+  
+<script>
+/* =====================================
+   BEYOND THE DESERT — WEBSITE DATA
+===================================== */
+
+const defaultData = {
+  settings: {
+    logo: "BEYOND THE DESERT",
+    eyebrow: "AN ANCIENT WORLD • A LOST TRUTH",
+    title: "BEYOND<br>THE DESERT",
+    description: "Có những bí mật đã ngủ yên dưới lớp cát hàng nghìn năm. Một hành trình bắt đầu từ sa mạc, nơi những dấu tích cổ xưa dẫn lối đến sự thật nằm ngoài thế giới mà con người từng biết.",
+    button: "KHÁM PHÁ THẾ GIỚI",
+    introTitle: "Kho lưu trữ thế giới",
+    introDescription: "Một nơi ghi chép những con người, sinh vật, vùng đất và dấu tích của một nền văn minh đã bị thời gian vùi lấp.",
+    heroImage: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2000&q=85",
+    footer: "BEYOND THE DESERT — THE WORLD ARCHIVE",
+    headingFont: "Cinzel",
+    bodyFont: "Inter",
+    gold: "#c6a66a",
+    background: "#090d13",
+    textColor: "#eee9dc",
+    overlay: 85
+  },
+  categories: [
+    {id:"characters",name:"Nhân vật",description:"Những con người trên hành trình vượt qua sa mạc."},
+    {id:"creatures",name:"Quái vật cổ",description:"Những sinh vật khổng lồ và bí ẩn cổ xưa."},
+    {id:"history",name:"Lịch sử",description:"Những ghi chép về thế giới và nền văn minh đã mất."},
+    {id:"map",name:"Map",description:"Những vùng đất và địa điểm trong thế giới."}
+  ],
+  entries: []
+};
+
+function cloneData(data) {
+  return JSON.parse(JSON.stringify(data));
+}
+
+function loadData(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : cloneData(fallback);
+  } catch(error) {
+    return cloneData(fallback);
+  }
+}
+
+let publishedData = loadData("btd_published", defaultData);
+let draftData = loadData("btd_draft", publishedData);
+let activeData = publishedData;
+let activeTab = "appearance";
+let editingEntryId = null;
+let isPreviewing = false;
+
+function saveDraft() {
+  localStorage.setItem("btd_draft", JSON.stringify(draftData));
+  updatePublishStatus();
+}
+
+function updatePublishStatus() {
+  const el = document.getElementById("publishStatus");
+  if(el) {
+    el.textContent = "Bản nháp đã được lưu trên trình duyệt.";
+  }
+}
+
+/* =====================================
+   PUBLIC WEBSITE
+===================================== */
+
+function showPage(pageId) {
+  document.getElementById("homePage").classList.add("hidden");
+  document.getElementById("categoryPage").classList.add("hidden");
+  document.getElementById("detailPage").classList.add("hidden");
+  document.getElementById("shopPage").classList.add("hidden");
+
+  if(pageId === "home") {
+    document.getElementById("homePage").classList.remove("hidden");
+  } else if(pageId === "shop") {
+    document.getElementById("shopPage").classList.remove("hidden");
+  } else {
+    renderCategoryPage(pageId);
+    document.getElementById("categoryPage").classList.remove("hidden");
+  }
+
+  window.scrollTo(0,0);
+}
+
+function renderWebsite(data) {
+  activeData = data;
+  const s = data.settings;
+
+  document.documentElement.style.setProperty("--gold",s.gold);
+  document.documentElement.style.setProperty("--bg",s.background);
+  document.documentElement.style.setProperty("--text",s.textColor);
+  document.documentElement.style.setProperty("--heading-font",`'${s.headingFont}',serif`);
+  document.documentElement.style.setProperty("--body-font",`'${s.bodyFont}',sans-serif`);
+
+  document.getElementById("siteLogo").textContent = s.logo;
+  document.getElementById("heroEyebrow").textContent = s.eyebrow;
+  document.getElementById("heroTitle").innerHTML = s.title;
+  document.getElementById("heroDescription").textContent = s.description;
+  document.getElementById("heroButton").textContent = s.button;
+  document.getElementById("introTitle").textContent = s.introTitle;
+  document.getElementById("introDescription").textContent = s.introDescription;
+  document.getElementById("siteFooter").textContent = s.footer;
+
+  document.getElementById("heroSection").style.backgroundImage =
+    `linear-gradient(90deg,rgba(9,13,19,${s.overlay/100}) 0%,rgba(9,13,19,${s.overlay/100}) 45%,rgba(9,13,19,.25) 100%),url("${s.heroImage}")`;
+
+  renderNavigation(data);
+  renderFeatured(data);
+}
+
+function renderNavigation(data) {
+  const nav = document.getElementById("mainNav");
+  nav.innerHTML = "";
+
+  const home = document.createElement("button");
+  home.textContent = "TRANG CHỦ";
+  home.onclick = () => showPage("home");
+  nav.appendChild(home);
+
+  data.categories.forEach(category => {
+    const button = document.createElement("button");
+    button.textContent = category.name.toUpperCase();
+    button.onclick = () => showPage(category.id);
+    nav.appendChild(button);
+  });
+
+  const shop = document.createElement("button");
+  shop.textContent = "SHOP";
+  shop.onclick = () => showPage("shop");
+  nav.appendChild(shop);
+
+  const admin = document.createElement("button");
+  admin.textContent = "QUẢN TRỊ";
+  admin.className = "admin-button";
+  admin.onclick = openAdmin;
+  nav.appendChild(admin);
+}
+
+function renderFeatured(data) {
+  const el = document.getElementById("featuredCards");
+  const items = data.entries.slice(0,3);
+
+  el.innerHTML = "";
+
+  if(items.length === 0) {
+    el.innerHTML = '<p class="small">Nội dung sẽ được cập nhật tại đây.</p>';
+    return;
+  }
+
+  items.forEach(item => el.appendChild(createCard(item)));
+}
+
+function createCard(item) {
+  const card = document.createElement("article");
+  card.className = "card";
+
+  if(item.image) {
+    const image = document.createElement("img");
+    image.src = item.image;
+    image.alt = item.title;
+    card.appendChild(image);
+  }
+
+  const body = document.createElement("div");
+  body.className = "card-body";
+
+  const title = document.createElement("h3");
+  title.textContent = item.title;
+
+  const description = document.createElement("p");
+  description.textContent = item.summary || "";
+
+  body.append(title,description);
+  card.appendChild(body);
+
+  card.onclick = () => openDetail(item.id);
+  return card;
+}
+
+function renderCategoryPage(categoryId) {
+  const category = activeData.categories.find(c => c.id === categoryId);
+  const page = document.getElementById("categoryPage");
+
+  if(!category) {
+    page.innerHTML = "<h2>Không tìm thấy danh mục.</h2>";
+    return;
+  }
+
+  page.innerHTML = "";
+
+  const heading = document.createElement("div");
+  heading.className = "section-heading";
+
+  const eyebrow = document.createElement("div");
+  eyebrow.className = "eyebrow";
+  eyebrow.textContent = "WORLD ARCHIVE";
+
+  const title = document.createElement("h2");
+  title.textContent = category.name;
+
+  const description = document.createElement("p");
+  description.textContent = category.description || "";
+
+  heading.append(eyebrow,title,description);
+
+  const cards = document.createElement("div");
+  cards.className = "cards";
+
+  const items = activeData.entries.filter(e => e.category === categoryId);
+
+  if(items.length === 0) {
+    cards.innerHTML = '<p class="small">Chưa có nội dung trong danh mục này.</p>';
+  } else {
+    items.forEach(item => cards.appendChild(createCard(item)));
+  }
+
+  page.append(heading,cards);
+}
+
+function openDetail(id) {
+  const item = activeData.entries.find(e => e.id === id);
+  if(!item) return;
+
+  document.getElementById("homePage").classList.add("hidden");
+  document.getElementById("categoryPage").classList.add("hidden");
+  document.getElementById("shopPage").classList.add("hidden");
+
+  const page = document.getElementById("detailPage");
+  page.innerHTML = "";
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "detail";
+
+  const back = document.createElement("button");
+  back.className = "back-button";
+  back.textContent = "← QUAY LẠI";
+  back.onclick = () => showPage(item.category);
+
+  const title = document.createElement("h2");
+  title.textContent = item.title;
+
+  const body = document.createElement("p");
+  body.textContent = item.body || item.summary || "";
+
+  wrapper.append(back,title);
+
+  if(item.image) {
+    const image = document.createElement("img");
+    image.src = item.image;
+    wrapper.appendChild(image);
+  }
+
+  wrapper.appendChild(body);
+  page.appendChild(wrapper);
+  page.classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+/* =====================================
+   ADMIN — OPEN / CLOSE
+===================================== */
+
+function openAdmin() {
+  if(isPreviewing) return;
+
+  document.getElementById("publicSite").classList.add("hidden");
+  document.getElementById("siteHeader").classList.add("hidden");
+  document.getElementById("siteFooter").classList.add("hidden");
+  document.getElementById("adminPanel").classList.remove("hidden");
+
+  adminTab("appearance");
+  window.scrollTo(0,0);
+}
+
+function closeAdmin() {
+  if(isPreviewing) {
+    stopPreview();
+    return;
+  }
+
+  document.getElementById("adminPanel").classList.add("hidden");
+  document.getElementById("publicSite").classList.remove("hidden");
+  document.getElementById("siteHeader").classList.remove("hidden");
+  document.getElementById("siteFooter").classList.remove("hidden");
+
+  renderWebsite(publishedData);
+  showPage("home");
+}
+
+function adminTab(tab) {
+  activeTab = tab;
+
+  if(tab === "appearance") renderAppearanceEditor();
+  if(tab === "content") renderContentManager();
+  if(tab === "categories") renderCategoryManager();
+  if(tab === "navigation") renderNavigationManager();
+  if(tab === "history") renderPublishManager();
+}
+</script>
 
 <script>
-const defaultCategories = [
- {id:'characters',name:'Nhân vật',description:'Những con người trên hành trình vượt qua sa mạc.'},
- {id:'creatures',name:'Quái vật cổ',description:'Những sinh vật khổng lồ và bí ẩn cổ xưa.'},
- {id:'history',name:'Lịch sử',description:'Những ghi chép về thế giới và nền văn minh đã mất.'},
- {id:'map',name:'Map',description:'Những vùng đất và địa điểm trong thế giới.'}
-];
+/* =====================================
+   APPEARANCE EDITOR — CHỈNH GIAO DIỆN
+===================================== */
 
-let categories = JSON.parse(localStorage.getItem('btd_categories') || 'null') || defaultCategories;
-let entries = JSON.parse(localStorage.getItem('btd_entries') || '[]');
-let currentAdminTab = 'entries';
+function renderAppearanceEditor() {
+  const s = draftData.settings;
+  const el = document.getElementById("adminContent");
 
-function saveData(){
- localStorage.setItem('btd_categories',JSON.stringify(categories));
- localStorage.setItem('btd_entries',JSON.stringify(entries));
-}
+  el.innerHTML = `
+    <h2>Chỉnh sửa giao diện và trang chủ</h2>
+    <p class="small">Mọi thay đổi tại đây sẽ được lưu thành bản nháp.</p>
 
-function showPage(id,button){
- document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
- document.getElementById(id)?.classList.remove('hidden');
- document.getElementById('publicSite').classList.remove('hidden');
- document.getElementById('adminPanel').classList.add('hidden');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- if(button) button.classList.add('active');
- if(id!=='home' && id!=='shop') renderCategory(id);
- if(id==='home') renderFeatured();
- window.scrollTo(0,0);
-}
+    <h3>Thương hiệu</h3>
+    <div class="field">
+      <label>Tên website / Logo chữ</label>
+      <input id="editLogo" value="${escapeValue(s.logo)}">
+    </div>
 
-function renderFeatured(){
- const el=document.getElementById('featuredCards');
- const featured=entries.slice(0,3);
- el.innerHTML=featured.length?featured.map(cardHTML).join(''):
- '<p class="small">Nội dung sẽ được cập nhật tại đây.</p>';
-}
+    <h3>Banner trang chủ</h3>
+    <div class="field">
+      <label>Dòng chữ nhỏ phía trên</label>
+      <input id="editEyebrow" value="${escapeValue(s.eyebrow)}">
+    </div>
+    <div class="field">
+      <label>Tiêu đề lớn</label>
+      <textarea id="editTitle">${escapeValue(s.title.replace(/<br>/g,"\n"))}</textarea>
+      <p class="small">Muốn xuống dòng, bạn nhấn Enter trong ô này.</p>
+    </div>
+    <div class="field">
+      <label>Đoạn giới thiệu</label>
+      <textarea id="editDescription">${escapeValue(s.description)}</textarea>
+    </div>
+    <div class="field">
+      <label>Chữ trên nút bấm</label>
+      <input id="editButton" value="${escapeValue(s.button)}">
+    </div>
 
-function renderCategory(id){
- const category=categories.find(c=>c.id===id);
- const el=document.getElementById(id);
- if(!category || !el)return;
- const list=entries.filter(e=>e.category===id);
- el.innerHTML=`
- <div class="section-head">
-  <div class="eyebrow">WORLD ARCHIVE / ${escapeHTML(category.name.toUpperCase())}</div>
-  <h2>${escapeHTML(category.name)}</h2>
-  <p>${escapeHTML(category.description||'')}</p>
- </div>
- <div class="cards">${list.length?list.map(cardHTML).join(''):'<p class="small">Chưa có dữ liệu trong danh mục này.</p>'}</div>`;
-}
+    <div class="field">
+      <label>Đường dẫn ảnh nền banner</label>
+      <input id="editHeroImage" value="${escapeValue(s.heroImage)}">
+      <p class="small">Bạn có thể dán đường dẫn ảnh trực tuyến vào đây.</p>
+    </div>
 
-function cardHTML(item){
- return `<article class="card" onclick="openDetail('${item.id}')">
-  ${item.image?`<img src="${item.image}" alt="">`:'<div style="height:220px;background:#202833"></div>'}
-  <div class="card-body"><h3>${escapeHTML(item.title)}</h3>
-  <p>${escapeHTML((item.summary||'').slice(0,150))}</p></div>
- </article>`;
-}
+    <div class="field">
+      <label>Hoặc tải ảnh nền từ máy tính</label>
+      <input type="file" id="uploadHeroImage" accept="image/*">
+      <img id="heroImagePreview" class="image-preview" src="${escapeValue(s.heroImage)}">
+    </div>
 
-function openDetail(id){
- const item=entries.find(e=>e.id===id);
- if(!item)return;
- document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
- const el=document.getElementById('detail');
- el.classList.remove('hidden');
- el.innerHTML=`<div class="detail">
- <button class="back" onclick="showPage('${item.category}')">← QUAY LẠI</button>
- <div class="eyebrow">WORLD ARCHIVE</div>
- <h2>${escapeHTML(item.title)}</h2>
- ${item.image?`<img src="${item.image}">`:''}
- <p>${escapeHTML(item.body||item.summary||'')}</p></div>`;
- window.scrollTo(0,0);
-}
+    <div class="field">
+      <label>Độ tối của lớp phủ ảnh: <span id="overlayValue">${s.overlay}%</span></label>
+      <input type="range" id="editOverlay" min="0" max="100" value="${s.overlay}">
+    </div>
 
-function escapeHTML(value){
- return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+    <h3>Phần giới thiệu bên dưới banner</h3>
+    <div class="field">
+      <label>Tiêu đề</label>
+      <input id="editIntroTitle" value="${escapeValue(s.introTitle)}">
+    </div>
+    <div class="field">
+      <label>Nội dung</label>
+      <textarea id="editIntroDescription">${escapeValue(s.introDescription)}</textarea>
+    </div>
 
-function openAdmin(){
- document.getElementById('publicSite').classList.add('hidden');
- document.getElementById('adminPanel').classList.remove('hidden');
- adminTab('entries');
- window.scrollTo(0,0);
-}
-function closeAdmin(){
- document.getElementById('adminPanel').classList.add('hidden');
- document.getElementById('publicSite').classList.remove('hidden');
- showPage('home');
-}
-function adminTab(tab){
- currentAdminTab=tab;
- const el=document.getElementById('adminContent');
- if(tab==='entries'){
-  el.innerHTML=`<h2>Nội dung hiện có</h2>
-  <button class="action" onclick="adminTab('create')">+ Tạo nội dung</button>
-  ${entries.map(e=>`<div class="item-row"><div><b>${escapeHTML(e.title)}</b><div class="small">${escapeHTML(e.category)}</div></div>
-  <div><button class="action" onclick="editEntry('${e.id}')">Sửa</button>
-  <button class="action danger" onclick="deleteEntry('${e.id}')">Xóa</button></div></div>`).join('')||'<p class="small">Chưa có nội dung.</p>'}`;
- }
- if(tab==='create') renderEditor();
- if(tab==='categories'){
-  el.innerHTML=`<h2>Danh mục</h2>
-  ${categories.map(c=>`<div class="item-row"><b>${escapeHTML(c.name)}</b>
-  <button class="action danger" onclick="deleteCategory('${c.id}')">Xóa</button></div>`).join('')}
-  <h3>Thêm danh mục</h3>
-  <div class="field"><label>Tên danh mục</label><input id="newCategory" placeholder="Ví dụ: Địa danh"></div>
-  <div class="field"><label>Mô tả</label><input id="newCategoryDesc" placeholder="Mô tả ngắn"></div>
-  <button class="action" onclick="addCategory()">THÊM DANH MỤC</button>`;
- }
-}
-function renderEditor(item={}){
- const el=document.getElementById('adminContent');
- el.innerHTML=`<h2>${item.id?'Chỉnh sửa nội dung':'Tạo nội dung mới'}</h2>
- <div class="field"><label>Tiêu đề</label><input id="entryTitle" value="${escapeHTML(item.title||'')}"></div>
- <div class="field"><label>Danh mục</label><select id="entryCategory">
- ${categories.map(c=>`<option value="${c.id}" ${item.category===c.id?'selected':''}>${escapeHTML(c.name)}</option>`).join('')}</select></div>
- <div class="field"><label>Mô tả ngắn</label><textarea id="entrySummary">${escapeHTML(item.summary||'')}</textarea></div>
- <div class="field"><label>Nội dung chi tiết</label><textarea id="entryBody">${escapeHTML(item.body||'')}</textarea></div>
- <div class="field"><label>Hình ảnh</label><input type="file" id="entryImage" accept="image/*">
- <p class="small">Ảnh sẽ được thu gọn theo khung hiển thị. Nên chọn ảnh ngang, chất lượng cao.</p>
- ${item.image?`<img src="${item.image}" style="width:180px;height:110px;object-fit:cover">`:''}</div>
- <button class="action" onclick="saveEntry('${item.id||''}')">LƯU NỘI DUNG</button>
- <button class="back" onclick="adminTab('entries')">HỦY</button>`;
-}
-function editEntry(id){renderEditor(entries.find(e=>e.id===id)||{});}
-function saveEntry(id){
- const title=document.getElementById('entryTitle').value.trim();
- if(!title){alert('Vui lòng nhập tiêu đề.');return;}
- const old=entries.find(e=>e.id===id);
- const file=document.getElementById('entryImage').files[0];
- const record={
-  id:id||crypto.randomUUID(),
-  title,
-  category:document.getElementById('entryCategory').value,
-  summary:document.getElementById('entrySummary').value,
-  body:document.getElementById('entryBody').value,
-  image:old?.image||''
- };
- if(file){
-  const reader=new FileReader();
-  reader.onload=()=>{
-   record.image=reader.result;
-   finishSave(record,id);
+    <h3>Font chữ</h3>
+    <div class="field">
+      <label>Font tiêu đề</label>
+      <select id="editHeadingFont">
+        ${fontOptions(s.headingFont)}
+      </select>
+    </div>
+    <div class="field">
+      <label>Font nội dung</label>
+      <select id="editBodyFont">
+        ${fontOptions(s.bodyFont)}
+      </select>
+    </div>
+
+    <h3>Màu sắc website</h3>
+    <div class="field">
+      <label>Màu nhấn chính</label>
+      <input type="color" id="editGold" value="${s.gold}">
+    </div>
+    <div class="field">
+      <label>Màu nền</label>
+      <input type="color" id="editBackground" value="${s.background}">
+    </div>
+    <div class="field">
+      <label>Màu chữ</label>
+      <input type="color" id="editTextColor" value="${s.textColor}">
+    </div>
+
+    <h3>Chân trang</h3>
+    <div class="field">
+      <label>Nội dung chân trang</label>
+      <input id="editFooter" value="${escapeValue(s.footer)}">
+    </div>
+
+    <button class="action" onclick="saveAppearance()">LƯU BẢN NHÁP</button>
+    <button class="secondary" onclick="previewDraft()">XEM TRƯỚC</button>
+    <p id="appearanceStatus" class="small"></p>
+  `;
+
+  document.getElementById("uploadHeroImage").onchange = function() {
+    const file = this.files[0];
+    if(!file) return;
+
+    if(file.size > 2 * 1024 * 1024) {
+      alert("Ảnh lớn hơn 2MB. Hãy chọn ảnh nhỏ hơn để tránh đầy bộ nhớ trình duyệt.");
+      this.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      document.getElementById("editHeroImage").value = reader.result;
+      document.getElementById("heroImagePreview").src = reader.result;
+    };
+    reader.readAsDataURL(file);
   };
-  reader.readAsDataURL(file);
- }else finishSave(record,id);
+
+  document.getElementById("editOverlay").oninput = function() {
+    document.getElementById("overlayValue").textContent = this.value + "%";
+  };
 }
-function finishSave(record,id){
- if(id) entries=entries.map(e=>e.id===id?record:e);
- else entries.push(record);
- saveData();adminTab('entries');renderFeatured();
+
+function fontOptions(selected) {
+  const fonts = [
+    "Cinzel","Inter","Arial","Georgia",
+    "Times New Roman","Trebuchet MS","Verdana"
+  ];
+
+  return fonts.map(font =>
+    `<option value="${font}" ${font===selected?"selected":""}>${font}</option>`
+  ).join("");
 }
-function deleteEntry(id){
- if(!confirm('Bạn có chắc muốn xóa nội dung này?'))return;
- entries=entries.filter(e=>e.id!==id);saveData();adminTab('entries');renderFeatured();
+
+function escapeValue(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[character]);
 }
-function addCategory(){
- const name=document.getElementById('newCategory').value.trim();
- if(!name)return alert('Hãy nhập tên danh mục.');
- const id='category-'+Date.now();
- categories.push({id,name,description:document.getElementById('newCategoryDesc').value});
- saveData();adminTab('categories');
+
+function saveAppearance() {
+  const s = draftData.settings;
+
+  s.logo = document.getElementById("editLogo").value;
+  s.eyebrow = document.getElementById("editEyebrow").value;
+  s.title = document.getElementById("editTitle").value.replace(/\n/g,"<br>");
+  s.description = document.getElementById("editDescription").value;
+  s.button = document.getElementById("editButton").value;
+  s.heroImage = document.getElementById("editHeroImage").value;
+  s.overlay = Number(document.getElementById("editOverlay").value);
+  s.introTitle = document.getElementById("editIntroTitle").value;
+  s.introDescription = document.getElementById("editIntroDescription").value;
+  s.headingFont = document.getElementById("editHeadingFont").value;
+  s.bodyFont = document.getElementById("editBodyFont").value;
+  s.gold = document.getElementById("editGold").value;
+  s.background = document.getElementById("editBackground").value;
+  s.textColor = document.getElementById("editTextColor").value;
+  s.footer = document.getElementById("editFooter").value;
+
+  saveDraft();
+
+  document.getElementById("appearanceStatus").textContent =
+    "Đã lưu bản nháp. Website công khai chưa thay đổi.";
 }
-function deleteCategory(id){
- if(entries.some(e=>e.category===id))return alert('Danh mục đang có nội dung. Hãy chuyển hoặc xóa nội dung trước.');
- if(!confirm('Xóa danh mục này?'))return;
- categories=categories.filter(c=>c.id!==id);saveData();adminTab('categories');
+
+/* =====================================
+   CONTENT MANAGER — BÀI VIẾT
+===================================== */
+
+function renderContentManager() {
+  const el = document.getElementById("adminContent");
+
+  el.innerHTML = `
+    <h2>Quản lý nội dung</h2>
+    <p class="small">Thêm và chỉnh sửa nhân vật, quái vật, lịch sử và địa điểm.</p>
+    <button class="action" onclick="renderEntryEditor()">+ TẠO NỘI DUNG MỚI</button>
+    <div id="entryList"></div>
+  `;
+
+  const list = document.getElementById("entryList");
+
+  if(draftData.entries.length === 0) {
+    list.innerHTML = '<p class="small">Chưa có bài viết nào.</p>';
+    return;
+  }
+
+  draftData.entries.forEach(item => {
+    const category = draftData.categories.find(c => c.id === item.category);
+    const row = document.createElement("div");
+    row.className = "item-row";
+
+    const info = document.createElement("div");
+    const title = document.createElement("b");
+    title.textContent = item.title;
+    const desc = document.createElement("div");
+    desc.className = "small";
+    desc.textContent = category ? category.name : "Chưa phân loại";
+    info.append(title,desc);
+
+    const actions = document.createElement("div");
+    const edit = document.createElement("button");
+    edit.className = "secondary";
+    edit.textContent = "Sửa";
+    edit.onclick = () => renderEntryEditor(item.id);
+
+    const del = document.createElement("button");
+    del.className = "action danger";
+    del.textContent = "Xóa";
+    del.onclick = () => deleteEntry(item.id);
+
+    actions.append(edit,del);
+    row.append(info,actions);
+    list.appendChild(row);
+  });
 }
-renderFeatured();
+
+function renderEntryEditor(id = null) {
+  editingEntryId = id;
+  const item = draftData.entries.find(e => e.id === id) || {};
+  const el = document.getElementById("adminContent");
+
+  el.innerHTML = `
+    <h2>${id ? "Chỉnh sửa bài viết" : "Tạo bài viết mới"}</h2>
+
+    <div class="field">
+      <label>Tên nội dung</label>
+      <input id="entryTitle" value="${escapeValue(item.title || "")}">
+    </div>
+
+    <div class="field">
+      <label>Danh mục</label>
+      <select id="entryCategory">
+        ${draftData.categories.map(c =>
+          `<option value="${c.id}" ${item.category===c.id?"selected":""}>${escapeValue(c.name)}</option>`
+        ).join("")}
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Mô tả ngắn</label>
+      <textarea id="entrySummary">${escapeValue(item.summary || "")}</textarea>
+    </div>
+
+    <div class="field">
+      <label>Nội dung chi tiết</label>
+      <textarea id="entryBody">${escapeValue(item.body || "")}</textarea>
+    </div>
+
+    <div class="field">
+      <label>Đường dẫn ảnh</label>
+      <input id="entryImageURL" value="${escapeValue(item.image || "")}">
+    </div>
+
+    <div class="field">
+      <label>Hoặc tải ảnh từ máy tính (tối đa 2MB)</label>
+      <input type="file" id="entryImageFile" accept="image/*">
+      ${item.image ? `<img class="image-preview" src="${escapeValue(item.image)}">` : ""}
+    </div>
+
+    <button class="action" onclick="saveEntry()">LƯU BẢN NHÁP</button>
+    <button class="secondary" onclick="renderContentManager()">QUAY LẠI</button>
+  `;
+
+  document.getElementById("entryImageFile").onchange = function() {
+    const file = this.files[0];
+    if(!file) return;
+
+    if(file.size > 2 * 1024 * 1024) {
+      alert("Ảnh quá lớn. Hãy chọn ảnh dưới 2MB.");
+      this.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      document.getElementById("entryImageURL").value = reader.result;
+    };
+    reader.readAsDataURL(file);
+  };
+}
+
+function saveEntry() {
+  const title = document.getElementById("entryTitle").value.trim();
+  if(!title) {
+    alert("Bạn chưa nhập tên nội dung.");
+    return;
+  }
+
+  const item = {
+    id: editingEntryId || "entry-" + Date.now(),
+    title,
+    category: document.getElementById("entryCategory").value,
+    summary: document.getElementById("entrySummary").value,
+    body: document.getElementById("entryBody").value,
+    image: document.getElementById("entryImageURL").value
+  };
+
+  if(editingEntryId) {
+    const index = draftData.entries.findIndex(e => e.id === editingEntryId);
+    draftData.entries[index] = item;
+  } else {
+    draftData.entries.push(item);
+  }
+
+  saveDraft();
+  renderContentManager();
+}
+
+function deleteEntry(id) {
+  if(!confirm("Bạn có chắc muốn xóa nội dung này khỏi bản nháp?")) return;
+
+  draftData.entries = draftData.entries.filter(e => e.id !== id);
+  saveDraft();
+  renderContentManager();
+}
+
+/* =====================================
+   CATEGORY MANAGER — DANH MỤC
+===================================== */
+
+function renderCategoryManager() {
+  const el = document.getElementById("adminContent");
+
+  el.innerHTML = `
+    <h2>Quản lý danh mục</h2>
+    <p class="small">Thêm hoặc xóa mục tra cứu trên thanh điều hướng.</p>
+    <div id="categoryList"></div>
+
+    <h3>Thêm danh mục mới</h3>
+    <div class="field">
+      <label>Tên danh mục</label>
+      <input id="newCategoryName" placeholder="Ví dụ: Địa danh">
+    </div>
+    <div class="field">
+      <label>Mô tả danh mục</label>
+      <textarea id="newCategoryDescription"></textarea>
+    </div>
+    <button class="action" onclick="addCategory()">THÊM DANH MỤC</button>
+  `;
+
+  const list = document.getElementById("categoryList");
+
+  draftData.categories.forEach(category => {
+    const row = document.createElement("div");
+    row.className = "item-row";
+
+    const name = document.createElement("b");
+    name.textContent = category.name;
+
+    const edit = document.createElement("button");
+    edit.className = "secondary";
+    edit.textContent = "Sửa tên";
+    edit.onclick = () => {
+      const newName = prompt("Tên danh mục mới:",category.name);
+      if(newName && newName.trim()) {
+        category.name = newName.trim();
+        saveDraft();
+        renderCategoryManager();
+      }
+    };
+
+    const del = document.createElement("button");
+    del.className = "action danger";
+    del.textContent = "Xóa";
+    del.onclick = () => deleteCategory(category.id);
+
+    const actions = document.createElement("div");
+    actions.append(edit,del);
+    row.append(name,actions);
+    list.appendChild(row);
+  });
+}
+
+function addCategory() {
+  const name = document.getElementById("newCategoryName").value.trim();
+  const description = document.getElementById("newCategoryDescription").value.trim();
+
+  if(!name) {
+    alert("Bạn cần nhập tên danh mục.");
+    return;
+  }
+
+  const id = "category-" + Date.now();
+
+  draftData.categories.push({id,name,description});
+  saveDraft();
+  renderCategoryManager();
+}
+
+function deleteCategory(id) {
+  if(draftData.entries.some(e => e.category === id)) {
+    alert("Danh mục này đang có bài viết. Hãy chuyển hoặc xóa các bài viết trước.");
+    return;
+  }
+
+  if(!confirm("Bạn có chắc muốn xóa danh mục này?")) return;
+
+  draftData.categories = draftData.categories.filter(c => c.id !== id);
+  saveDraft();
+  renderCategoryManager();
+}
+
+/* =====================================
+   NAVIGATION MANAGER
+===================================== */
+
+function renderNavigationManager() {
+  const el = document.getElementById("adminContent");
+
+  el.innerHTML = `
+    <h2>Thanh điều hướng</h2>
+    <p class="small">Bạn có thể đổi thứ tự các danh mục bằng các nút mũi tên.</p>
+    <div id="navigationList"></div>
+  `;
+
+  const list = document.getElementById("navigationList");
+
+  draftData.categories.forEach((category,index) => {
+    const row = document.createElement("div");
+    row.className = "item-row";
+
+    const name = document.createElement("b");
+    name.textContent = category.name;
+
+    const controls = document.createElement("div");
+
+    const up = document.createElement("button");
+    up.className = "secondary";
+    up.textContent = "↑";
+    up.disabled = index === 0;
+    up.onclick = () => moveCategory(index,-1);
+
+    const down = document.createElement("button");
+    down.className = "secondary";
+    down.textContent = "↓";
+    down.disabled = index === draftData.categories.length-1;
+    down.onclick = () => moveCategory(index,1);
+
+    controls.append(up,down);
+    row.append(name,controls);
+    list.appendChild(row);
+  });
+}
+
+function moveCategory(index,direction) {
+  const newIndex = index + direction;
+  if(newIndex < 0 || newIndex >= draftData.categories.length) return;
+
+  const items = draftData.categories;
+  [items[index],items[newIndex]] = [items[newIndex],items[index]];
+
+  saveDraft();
+  renderNavigationManager();
+}
+
+/* =====================================
+   DRAFT PREVIEW — XEM TRƯỚC
+===================================== */
+
+function previewDraft() {
+  saveDraft();
+  isPreviewing = true;
+
+  document.getElementById("adminPanel").classList.add("hidden");
+  document.getElementById("publicSite").classList.remove("hidden");
+  document.getElementById("siteHeader").classList.remove("hidden");
+  document.getElementById("siteFooter").classList.remove("hidden");
+
+  renderWebsite(draftData);
+  showPage("home");
+
+  let exit = document.getElementById("previewExit");
+
+  if(!exit) {
+    exit = document.createElement("button");
+    exit.id = "previewExit";
+    exit.textContent = "← QUAY LẠI QUẢN TRỊ";
+    exit.style.cssText =
+      "position:fixed;z-index:999;bottom:20px;right:20px;background:#c6a66a;color:#111;border:0;padding:15px 20px;font-weight:bold";
+    exit.onclick = stopPreview;
+    document.body.appendChild(exit);
+  }
+
+  exit.classList.remove("hidden");
+}
+
+function stopPreview() {
+  isPreviewing = false;
+
+  const exit = document.getElementById("previewExit");
+  if(exit) exit.classList.add("hidden");
+
+  document.getElementById("publicSite").classList.add("hidden");
+  document.getElementById("siteHeader").classList.add("hidden");
+  document.getElementById("siteFooter").classList.add("hidden");
+  document.getElementById("adminPanel").classList.remove("hidden");
+
+  renderWebsite(publishedData);
+  adminTab(activeTab);
+}
+
+/* =====================================
+   PUBLISH — XUẤT BẢN
+===================================== */
+
+function publishDraft() {
+  if(!confirm("Bạn có chắc muốn xuất bản toàn bộ bản nháp? Website công khai sẽ được cập nhật.")) return;
+
+  publishedData = cloneData(draftData);
+
+  localStorage.setItem("btd_published",JSON.stringify(publishedData));
+  localStorage.setItem("btd_draft",JSON.stringify(draftData));
+
+  alert("Đã xuất bản trên trình duyệt này.");
+
+  if(isPreviewing) stopPreview();
+
+  renderPublishManager();
+}
+
+function renderPublishManager() {
+  const el = document.getElementById("adminContent");
+
+  el.innerHTML = `
+    <h2>Trạng thái xuất bản</h2>
+    <p class="status-live">● Phiên bản công khai hiện tại đã được lưu.</p>
+    <p class="status-draft">● Bản nháp đang được lưu riêng.</p>
+    <p class="small" id="publishStatus">
+      Bản nháp được lưu trên trình duyệt này.
+    </p>
+
+    <div class="preview-box">
+      <h3>Quy trình cập nhật website</h3>
+      <p class="small">
+        1. Chỉnh sửa nội dung hoặc giao diện.<br>
+        2. Nhấn Lưu bản nháp.<br>
+        3. Nhấn Xem trước bản nháp để kiểm tra.<br>
+        4. Nếu đã hài lòng, quay lại quản trị và nhấn Publish.
+      </p>
+    </div>
+
+    <button class="secondary" onclick="previewDraft()">XEM TRƯỚC BẢN NHÁP</button>
+    <button class="action" onclick="publishDraft()">PUBLISH WEBSITE</button>
+  `;
+}
+
+/* =====================================
+   START WEBSITE
+===================================== */
+
+renderWebsite(publishedData);
+showPage("home");
+
 </script>
+</body>
+</html>
+
 </body>
 </html>
