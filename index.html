@@ -4,1831 +4,280 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Beyond the Desert — The World Archive</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<title>Beyond the Desert</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --gold: #c9ad76;
-  --gold-light: #e5d3a7;
-  --blue: #48b9c4;
-  --ink: #080d13;
-  --panel: #101923;
-  --paper: #e5dfcf;
-  --paper-ink: #302b24;
-  --muted: #a6a9a7;
+  --gold:#d1b47b;
+  --cream:#eee5d2;
+  --dark:#080d13;
+  --panel:#121b24;
 }
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  background: var(--ink);
-  color: #eee;
-  font-family: Inter, sans-serif;
+*{box-sizing:border-box}
+body{margin:0;background:var(--dark);color:var(--cream);font-family:Inter,sans-serif}
+button{font:inherit;cursor:pointer}
+header{
+  height:76px;position:fixed;z-index:10;top:0;width:100%;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;background:rgba(5,9,14,.94);
+  border-bottom:1px solid #79634266;
 }
-
-button, input { font: inherit; }
-
-button { cursor: pointer; }
-
-.topbar {
-  position: fixed;
-  z-index: 20;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 5vw;
-  background: linear-gradient(180deg, rgba(4,9,15,.94), rgba(4,9,15,.18));
-  border-bottom: 1px solid rgba(255,255,255,.08);
+.logo{font:700 17px Cinzel;color:var(--gold);letter-spacing:2px}
+nav{display:flex;gap:22px}
+nav button{
+  background:none;border:0;color:#ddd;font-size:11px;
+  letter-spacing:1.3px;text-transform:uppercase;padding:10px 0
 }
-
-.brand {
-  font-family: Cinzel, serif;
-  font-weight: 700;
-  letter-spacing: 3px;
-  color: var(--gold-light);
-  text-decoration: none;
-  font-size: 17px;
-  white-space: nowrap;
-}
-
-.nav {
-  display: flex;
-  gap: 32px;
-  align-items: center;
-}
-
-.nav button {
-  color: #e4e7e6;
-  border: 0;
-  background: none;
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  transition: .25s;
-}
-
-.nav button:hover,
-.nav button.active { color: var(--gold-light); }
-
-.admin-link {
-  border: 1px solid rgba(229,211,167,.55);
-  border-radius: 30px;
-  padding: 10px 22px;
-  color: var(--gold-light);
-  background: rgba(0,0,0,.18);
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-.menu-toggle {
-  display: none;
-  color: white;
-  background: none;
-  border: 0;
-  font-size: 24px;
-}
-
-.page { display: none; min-height: 100vh; }
-.page.active { display: block; }
-
-/* HOME */
-
-.home-hero {
-  min-height: 100vh;
-  position: relative;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
+nav button:hover,nav button.active{color:var(--gold)}
+.menu{display:none;background:none;color:white;border:0;font-size:25px}
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+.hero{
+  min-height:100vh;display:flex;align-items:center;padding:130px 10% 90px;
   background:
-    linear-gradient(90deg, rgba(3,9,17,.92) 0%, rgba(3,9,17,.68) 43%, rgba(3,9,17,.12) 100%),
-    linear-gradient(0deg, rgba(3,9,17,.8), transparent 40%),
-    url("images/home-hero.jpg") center/cover no-repeat,
-    #102536;
+  linear-gradient(90deg,#080d13 0%,#080d13dd 40%,#080d1340 100%),
+  linear-gradient(0deg,#080d13 0%,transparent 50%),
+  radial-gradient(ellipse at 75% 40%,#b17b3c 0%,#4c3426 24%,#17232c 58%,#080d13 85%);
+  position:relative;overflow:hidden
 }
-
-.home-hero::after {
-  content: "";
-  position: absolute;
-  inset: 20px;
-  border: 1px solid rgba(191,211,215,.3);
-  border-radius: 24px;
-  pointer-events: none;
+.hero:after{
+  content:"";position:absolute;right:-10%;top:10%;width:65vw;height:65vw;
+  border:1px solid #d1b47b44;border-radius:50%;
+  box-shadow:0 0 0 35px #d1b47b0b,0 0 0 90px #d1b47b08;
 }
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  width: min(720px, 75%);
-  padding: 130px 0 100px 11%;
+.hero-content{position:relative;z-index:1;max-width:650px}
+.eyebrow{font-size:11px;letter-spacing:5px;color:#8ec4c1;text-transform:uppercase}
+h1,h2,h3{font-family:Cinzel,serif}
+.hero h1{font-size:clamp(48px,8vw,100px);line-height:1;margin:25px 0;color:#f1e5ce}
+.hero h1 span{display:block;color:var(--gold);font-size:.48em;letter-spacing:9px;margin-top:15px}
+.hero p{font-size:14px;line-height:2;color:#c4c5c1;max-width:510px}
+.gold-button{
+  padding:14px 24px;background:var(--gold);color:#17130e;
+  border:1px solid var(--gold);letter-spacing:1px;font-size:11px;
+  text-transform:uppercase;margin:20px 10px 0 0
 }
-
-.eyebrow {
-  color: var(--blue);
-  font-size: 11px;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-  margin-bottom: 22px;
+.outline-button{
+  padding:14px 24px;background:transparent;color:var(--cream);
+  border:1px solid #b9a47c;letter-spacing:1px;font-size:11px;
+  text-transform:uppercase;margin-top:20px
 }
-
-.hero-title {
-  font-family: Cinzel, serif;
-  font-size: clamp(48px, 8vw, 105px);
-  line-height: .98;
-  letter-spacing: -3px;
-  margin: 0 0 25px;
-  color: #f2f1ec;
-  text-shadow: 0 5px 30px #000;
+.gold-button:hover,.outline-button:hover{filter:brightness(1.2)}
+.section{padding:115px 8%;background:#0b121a}
+.section h2{color:var(--gold);font-size:35px}
+.section p{color:#adb4b5;line-height:1.9;max-width:650px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}
+.card{
+  min-height:220px;padding:25px;display:flex;flex-direction:column;
+  justify-content:end;background:linear-gradient(145deg,#29323a,#101923 65%,#30251d);
+  border:1px solid #c1a36b55;transition:.2s
 }
-
-.hero-title span {
-  display: block;
-  color: var(--gold-light);
-  font-size: .42em;
-  letter-spacing: 9px;
-  margin-top: 15px;
+.card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.card small{color:#87c4c0;letter-spacing:2px}
+.card h3{color:var(--gold);margin-bottom:5px}
+.card p{font-size:13px}
+.archive{padding:125px 7% 70px;min-height:100vh;
+background:radial-gradient(ellipse at top,#26323a,#0a1017 65%)}
+.archive h1{font-size:clamp(32px,5vw,55px);color:var(--gold)}
+.archive-intro{max-width:700px;line-height:1.9;color:#aeb6b7}
+.codex{
+  display:grid;grid-template-columns:260px minmax(200px,1fr) minmax(250px,1fr);
+  gap:15px;margin-top:35px;align-items:stretch
 }
-
-.hero-description {
-  max-width: 540px;
-  color: #d0d6d6;
-  line-height: 1.9;
-  font-size: 14px;
-  font-weight: 300;
+.list,.portrait,.paper{min-height:500px}
+.list{background:#080d12;border:1px solid #65553c;padding:15px}
+.list input{
+  width:100%;padding:12px;background:#17212a;border:1px solid #555;
+  color:white;margin-bottom:15px
 }
-
-.hero-actions {
-  display: flex;
-  gap: 14px;
-  margin-top: 32px;
-  flex-wrap: wrap;
+.person{
+  width:100%;padding:13px;text-align:left;background:#111a22;
+  color:#e7dfd0;border:1px solid #3b4142;margin-bottom:7px
 }
-
-.btn-primary, .btn-outline {
-  padding: 14px 27px;
-  border-radius: 30px;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  font-size: 11px;
-  transition: .25s;
+.person:hover,.person.selected{border-color:var(--gold);color:var(--gold)}
+.portrait{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:30px;background:radial-gradient(ellipse,#d0c2a1,#756c5c 75%,#33312b);
+  color:#29251f;font:18px Cinzel;letter-spacing:3px
 }
-
-.btn-primary {
-  color: #10151a;
-  background: var(--gold-light);
-  border: 1px solid var(--gold-light);
+.paper{
+  padding:35px 30px;background:#ddd4be;color:#332b21;
+  border:8px double #82745b;box-shadow:0 10px 35px #0007
 }
-
-.btn-primary:hover { background: white; }
-
-.btn-outline {
-  color: white;
-  background: rgba(0,0,0,.15);
-  border: 1px solid rgba(255,255,255,.55);
+.paper small{display:block;text-align:center;color:#64776c;letter-spacing:3px}
+.paper h2{text-align:center;font:36px "IM Fell English";color:#30281f}
+.paper hr{border:0;border-top:1px solid #92836a;margin:20px 0}
+.paper p{font:17px/1.8 "IM Fell English";white-space:pre-line;color:#40382d}
+.meta{font:11px/2 Inter;color:#6e6252;border-top:1px solid #92836a;padding-top:15px;margin-top:25px}
+.shop{
+  padding:40px;border:1px solid #b99a63;text-align:center;
+  font:20px Cinzel;color:var(--gold);margin-top:40px
 }
-
-.btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
-
-.scroll-note {
-  position: absolute;
-  bottom: 45px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #d7d7d1;
-  font-size: 10px;
-  letter-spacing: 3px;
+footer{padding:35px 8%;background:#05080c;color:#858b89;font-size:10px;letter-spacing:2px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+footer strong{font-family:Cinzel;color:var(--gold)}
+@media(max-width:850px){
+ .codex{grid-template-columns:1fr 1fr}
+ .paper{grid-column:1/-1;min-height:300px}
+ .cards{grid-template-columns:1fr 1fr}
 }
-
-/* GENERAL SECTIONS */
-
-.section {
-  padding: 110px 8%;
-  background: #0b121a;
-}
-
-.section-heading {
-  font-family: Cinzel, serif;
-  font-size: clamp(28px, 4vw, 48px);
-  color: var(--gold-light);
-  margin: 0 0 15px;
-}
-
-.section-intro {
-  max-width: 650px;
-  color: #aeb6b7;
-  line-height: 1.8;
-  font-size: 14px;
-}
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-top: 42px;
-}
-
-.feature-card {
-  min-height: 230px;
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  justify-content: end;
-  border: 1px solid rgba(201,173,118,.25);
-  background:
-    linear-gradient(0deg, rgba(4,9,14,.95), rgba(4,9,14,.15)),
-    #172330;
-  transition: .3s;
-}
-
-.feature-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--gold);
-}
-
-.feature-card small {
-  color: var(--blue);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.feature-card h3 {
-  font-family: Cinzel, serif;
-  color: #f1e8d4;
-  font-size: 22px;
-  margin: 12px 0 8px;
-}
-
-.feature-card p {
-  color: #aeb6b7;
-  line-height: 1.7;
-  font-size: 13px;
-}
-
-/* CODEX / CHARACTER PAGE */
-
-.codex-page {
-  min-height: 100vh;
-  padding-top: 76px;
-  color: #eee;
-  background:
-    radial-gradient(ellipse at 50% 40%, #d2d0c6 0%, #aaa99f 42%, #74756f 100%);
-}
-
-.codex-topline {
-  height: 48px;
-  background: #07090b;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 4%;
-  color: #a9b1ae;
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.codex-topline strong { color: var(--blue); }
-
-.codex-titlebar {
-  text-align: center;
-  padding: 30px 15px 22px;
-  color: #17202a;
-}
-
-.codex-titlebar small {
-  color: #3b7776;
-  text-transform: uppercase;
-  letter-spacing: 4px;
-  font-size: 10px;
-}
-
-.codex-titlebar h1 {
-  font-family: Cinzel, serif;
-  font-size: clamp(27px, 4vw, 42px);
-  font-weight: 500;
-  margin: 8px 0;
-  letter-spacing: 3px;
-}
-
-.codex-layout {
-  display: grid;
-  grid-template-columns: minmax(210px, 27%) minmax(250px, 39%) minmax(260px, 34%);
-  gap: 12px;
-  padding: 0 3.2% 45px;
-  min-height: 620px;
-}
-
-.character-sidebar {
-  background: rgba(9,12,14,.96);
-  border: 1px solid #343a38;
-  padding: 15px 12px;
-  box-shadow: 0 12px 35px rgba(0,0,0,.3);
-  max-height: 690px;
-  overflow-y: auto;
-}
-
-.sidebar-label {
-  display: flex;
-  gap: 5px;
-  margin-bottom: 13px;
-}
-
-.sidebar-label button {
-  flex: 1;
-  padding: 9px 4px;
-  color: #aeb4b1;
-  background: #1a1e20;
-  border: 1px solid #3d4140;
-  font-size: 10px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.sidebar-label button.active {
-  color: #56d1bb;
-  border-color: #56d1bb;
-}
-
-.character-search {
-  width: 100%;
-  padding: 11px 12px;
-  margin-bottom: 12px;
-  color: white;
-  background: #14191b;
-  border: 1px solid #454b49;
-  outline: none;
-  font-size: 12px;
-}
-
-.character-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.character-item {
-  width: 100%;
-  min-height: 76px;
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 8px;
-  text-align: left;
-  color: #e8e1d2;
-  background: #090b0d;
-  border: 1px solid #343a38;
-  transition: .2s;
-}
-
-.character-item:hover,
-.character-item.active {
-  border-color: var(--gold);
-  background: #202322;
-}
-
-.character-thumb {
-  width: 55px;
-  height: 58px;
-  flex-shrink: 0;
-  object-fit: cover;
-  background: #323a39;
-  border: 1px solid #68685e;
-}
-
-.character-item span {
-  font-family: "IM Fell English", serif;
-  font-size: 17px;
-}
-
-.character-stage {
-  min-height: 600px;
-  display: flex;
-  align-items: end;
-  justify-content: center;
-  overflow: hidden;
-  position: relative;
-  background:
-    radial-gradient(ellipse at 50% 30%, rgba(255,255,255,.6), transparent 65%),
-    linear-gradient(135deg, #aaa99f, #d6d1c3 48%, #8d8d82);
-}
-
-.character-stage::before {
-  content: "BEYOND THE DESERT";
-  position: absolute;
-  top: 25px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  color: rgba(40,43,39,.15);
-  font-family: Cinzel, serif;
-  font-size: 18px;
-  letter-spacing: 5px;
-}
-
-.character-portrait {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  min-height: 600px;
-  object-fit: contain;
-  object-position: center bottom;
-  filter: drop-shadow(0 10px 15px rgba(0,0,0,.22));
-}
-
-.portrait-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  width: 100%;
-  min-height: 600px;
-  padding: 30px;
-  color: rgba(34,39,35,.55);
-  font-family: Cinzel, serif;
-  letter-spacing: 3px;
-  line-height: 2;
-}
-
-.character-paper {
-  position: relative;
-  align-self: center;
-  min-height: 500px;
-  margin: 22px 0;
-  padding: 48px 35px;
-  color: var(--paper-ink);
-  background:
-    linear-gradient(rgba(235,229,213,.93), rgba(220,213,196,.96)),
-    repeating-linear-gradient(0deg, transparent 0 3px, rgba(80,60,30,.04) 4px);
-  border: 8px double rgba(92,79,58,.35);
-  box-shadow: 0 15px 30px rgba(0,0,0,.22);
-}
-
-.character-paper::before,
-.character-paper::after {
-  content: "";
-  position: absolute;
-  width: 25px;
-  height: 25px;
-  border: 1px solid rgba(83,70,50,.55);
-}
-
-.character-paper::before {
-  top: 9px; left: 9px;
-  border-right: 0; border-bottom: 0;
-}
-
-.character-paper::after {
-  right: 9px; bottom: 9px;
-  border-left: 0; border-top: 0;
-}
-
-.paper-category {
-  color: #52716a;
-  font-size: 10px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-.paper-name {
-  font-family: "IM Fell English", serif;
-  font-size: clamp(27px, 3vw, 38px);
-  text-align: center;
-  font-weight: 400;
-  margin: 12px 0 18px;
-}
-
-.paper-rule {
-  width: 70%;
-  height: 1px;
-  margin: 0 auto 22px;
-  background: rgba(62,53,40,.5);
-}
-
-.paper-description {
-  font-family: "IM Fell English", serif;
-  font-size: 17px;
-  line-height: 1.65;
-  text-align: justify;
-  white-space: pre-line;
-}
-
-.paper-meta {
-  margin-top: 25px;
-  padding-top: 15px;
-  border-top: 1px solid rgba(62,53,40,.3);
-  font-size: 11px;
-  line-height: 2;
-  color: #5e584d;
-}
-
-.empty-note {
-  color: #aaa;
-  font-size: 12px;
-  padding: 15px 5px;
-}
-
-/* OTHER PAGES */
-
-.archive-page {
-  min-height: 100vh;
-  padding: 145px 8% 80px;
-  background:
-    linear-gradient(rgba(5,10,15,.9), rgba(5,10,15,.96)),
-    url("images/archive-bg.jpg") center/cover fixed;
-}
-
-.archive-page h1 {
-  font-family: Cinzel, serif;
-  color: var(--gold-light);
-  font-size: clamp(34px, 5vw, 58px);
-}
-
-.archive-placeholder {
-  max-width: 700px;
-  color: #b9c0bf;
-  line-height: 1.9;
-}
-
-.shop-message {
-  margin-top: 35px;
-  padding: 35px;
-  border: 1px solid rgba(201,173,118,.4);
-  color: var(--gold-light);
-  font-family: Cinzel, serif;
-  letter-spacing: 4px;
-  text-align: center;
-}
-
-/* FOOTER */
-
-.footer {
-  padding: 35px 8%;
-  background: #05080c;
-  color: #77817f;
-  border-top: 1px solid rgba(201,173,118,.2);
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.footer strong {
-  color: var(--gold);
-  font-family: Cinzel, serif;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 950px) {
-  .codex-layout {
-    grid-template-columns: 230px 1fr;
-  }
-  .character-paper {
-    grid-column: 1 / -1;
-    min-height: auto;
-    margin: 10px 0 20px;
-  }
-  .character-stage, .character-portrait,
-  .portrait-placeholder { min-height: 520px; }
-}
-
-@media (max-width: 700px) {
-  .topbar { height: 65px; padding: 0 5%; }
-  .menu-toggle { display: block; }
-  .nav {
-    display: none;
-    position: absolute;
-    top: 65px;
-    left: 0;
-    width: 100%;
-    padding: 20px;
-    flex-direction: column;
-    align-items: stretch;
-    background: #080e15;
-    border-bottom: 1px solid #34414a;
-  }
-  .nav.open { display: flex; }
-  .nav button { padding: 12px; text-align: left; }
-  .admin-link { display: none; }
-
-  .home-hero { min-height: 850px; background-position: 58% center; }
-  .hero-content { width: 90%; padding: 100px 0 80px 8%; }
-  .hero-title { font-size: 55px; }
-  .hero-title span { letter-spacing: 5px; }
-  .feature-grid { grid-template-columns: 1fr; }
-  .section { padding: 75px 7%; }
-
-  .codex-topline { padding: 0 5%; font-size: 8px; }
-  .codex-layout {
-    display: flex;
-    flex-direction: column;
-    padding: 0 4% 35px;
-  }
-  .character-sidebar { max-height: 330px; }
-  .character-stage { min-height: 430px; }
-  .character-portrait, .portrait-placeholder { min-height: 430px; }
-  .character-paper { padding: 35px 25px; }
-  .paper-description { font-size: 16px; }
-  .footer { flex-direction: column; }
+@media(max-width:650px){
+ header{height:65px}
+ .menu{display:block}
+ nav{display:none;position:absolute;top:65px;left:0;width:100%;padding:15px 5%;background:#080d13;flex-direction:column;gap:5px}
+ nav.open{display:flex}
+ nav button{text-align:left;padding:13px}
+ .hero{padding:120px 7% 80px}
+ .hero h1{font-size:54px}
+ .cards,.codex{grid-template-columns:1fr}
+ .paper{grid-column:auto}
+ .list,.portrait{min-height:300px}
+ .archive{padding:110px 5% 50px}
 }
 </style>
 </head>
 
 <body>
-
-<header class="topbar">
-  <a class="brand" href="#" onclick="showPage('home');return false;">
-    BEYOND THE DESERT
-  </a>
-
-  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
-
-  <nav class="nav" id="mainNav">
-    <button class="active" data-page="home" onclick="showPage('home')">Trang chủ</button>
-    <button data-page="characters" onclick="showPage('characters')">Nhân vật</button>
-    <button data-page="creatures" onclick="showPage('creatures')">Quái vật cổ</button>
-    <button data-page="history" onclick="showPage('history')">Lịch sử</button>
-    <button data-page="map" onclick="showPage('map')">Map</button>
-    <button data-page="shop" onclick="showPage('shop')">Shop</button>
+<header>
+  <div class="logo">BEYOND THE DESERT</div>
+  <button class="menu" onclick="toggleMenu()">☰</button>
+  <nav id="navigation">
+    <button class="active" onclick="showPage('home',this)">Trang chủ</button>
+    <button onclick="showPage('characters',this)">Nhân vật</button>
+    <button onclick="showPage('creatures',this)">Quái vật cổ</button>
+    <button onclick="showPage('history',this)">Lịch sử</button>
+    <button onclick="showPage('map',this)">Map</button>
+    <button onclick="showPage('shop',this)">Shop</button>
   </nav>
-
-  <button class="admin-link" onclick="alert('Khu vực đăng nhập Admin sẽ được kết nối ở bước tiếp theo.')">
-    ADMIN LOGIN
-  </button>
 </header>
 
-<!-- HOME -->
 <main id="home" class="page active">
-  <section class="home-hero">
+  <section class="hero">
     <div class="hero-content">
       <div class="eyebrow">An archive of a forgotten world</div>
-
-      <h1 class="hero-title">
-        BEYOND
-        <span>THE DESERT</span>
-      </h1>
-
-      <p class="hero-description">
-        Beyond the endless sea of sand lies a truth buried beneath
-        forgotten ages. Follow the traces of those who dared to cross
-        the desert, and discover what remains beyond the known world.
-      </p>
-
-      <div class="hero-actions">
-        <button class="btn-primary" onclick="showPage('characters')">
-          Khám phá thế giới
-        </button>
-        <button class="btn-outline" onclick="showPage('history')">
-          Đọc tư liệu
-        </button>
-      </div>
+      <h1>BEYOND <span>THE DESERT</span></h1>
+      <p>Giữa sa mạc vô tận, những bí ẩn cổ xưa vẫn đang chờ được hé lộ. Hãy bước vào một thế giới nơi những tàn tích kể lại câu chuyện của các thời đại đã mất.</p>
+      <button class="gold-button" onclick="showPage('characters')">Khám phá thế giới</button>
+      <button class="outline-button" onclick="showPage('history')">Đọc tư liệu</button>
     </div>
-
-    <div class="scroll-note">SCROLL TO EXPLORE　↓</div>
   </section>
-
   <section class="section">
     <div class="eyebrow">The world archive</div>
-    <h2 class="section-heading">Những điều bị chôn vùi</h2>
-    <p class="section-intro">
-      Một thế giới cổ xưa được ghi chép qua con người, sinh vật,
-      những nền văn minh đã biến mất và các vùng đất chưa từng được
-      đặt chân tới.
-    </p>
-
-    <div class="feature-grid">
-      <article class="feature-card">
-        <small>01 — The people</small>
-        <h3>Nhân vật</h3>
-        <p>Những số phận cùng bước đi trên hành trình vượt qua sa mạc.</p>
-        <button class="btn-outline" onclick="showPage('characters')">Mở hồ sơ</button>
-      </article>
-
-      <article class="feature-card">
-        <small>02 — The unknown</small>
-        <h3>Quái vật cổ</h3>
-        <p>Những sinh vật khổng lồ và bí ẩn ẩn sâu trong thế giới.</p>
-        <button class="btn-outline" onclick="showPage('creatures')">Khám phá</button>
-      </article>
-
-      <article class="feature-card">
-        <small>03 — The past</small>
-        <h3>Lịch sử</h3>
-        <p>Dấu tích của những thời đại mà con người đã lãng quên.</p>
-        <button class="btn-outline" onclick="showPage('history')">Đọc tư liệu</button>
-      </article>
+    <h2>Những điều bị chôn vùi</h2>
+    <p>Khám phá con người, sinh vật, lịch sử và những vùng đất chưa từng được biết đến.</p>
+    <div class="cards">
+      <div class="card"><small>01 — THE PEOPLE</small><h3>Nhân vật</h3><p>Những số phận trên hành trình vượt sa mạc.</p><button class="outline-button" onclick="showPage('characters')">Mở hồ sơ</button></div>
+      <div class="card"><small>02 — THE UNKNOWN</small><h3>Quái vật cổ</h3><p>Những sinh vật khổng lồ ẩn sâu trong thế giới.</p><button class="outline-button" onclick="showPage('creatures')">Khám phá</button></div>
+      <div class="card"><small>03 — THE PAST</small><h3>Lịch sử</h3><p>Dấu tích của những thời đại đã bị lãng quên.</p><button class="outline-button" onclick="showPage('history')">Đọc tư liệu</button></div>
     </div>
   </section>
 </main>
 
-<!-- CHARACTER CODEX -->
-<section id="characters" class="page codex-page">
-  <div class="codex-topline">
-    <span>THE WORLD ARCHIVE</span>
-    <span><strong>CODEX</strong>　/　PEOPLE</span>
-    <span>BEYOND THE DESERT</span>
-  </div>
-
-  <div class="codex-titlebar">
-    <small>Archive of the known world</small>
-    <h1>CHARACTER CODEX</h1>
-  </div>
-
-  <div class="codex-layout">
-    <aside class="character-sidebar">
-      <div class="sidebar-label">
-        <button class="active">People</button>
-        <button onclick="alert('Phân loại phe phái sẽ được bổ sung.')">Factions</button>
-        <button onclick="showPage('creatures')">Monsters</button>
-      </div>
-
-      <input
-        class="character-search"
-        id="characterSearch"
-        type="search"
-        placeholder="Tìm kiếm nhân vật..."
-        oninput="filterCharacters()"
-      >
-
-      <div class="character-list" id="characterList"></div>
+<section id="characters" class="page archive">
+  <div class="eyebrow">The world archive / People</div>
+  <h1>CHARACTER CODEX</h1>
+  <p class="archive-intro">Những con người bước đi giữa sa mạc và những bí mật cổ xưa.</p>
+  <div class="codex">
+    <aside class="list">
+      <input id="search" placeholder="Tìm nhân vật..." oninput="filterPeople()">
+      <div id="peopleList"></div>
     </aside>
-
-    <div class="character-stage" id="characterStage">
-      <div class="portrait-placeholder">
-        SELECT A CHARACTER<br>
-        TO OPEN THEIR RECORD
-      </div>
-    </div>
-
-    <article class="character-paper">
-      <div class="paper-category" id="characterCategory">PERSONAL RECORD</div>
-      <h2 class="paper-name" id="characterName">The Unknown</h2>
-      <div class="paper-rule"></div>
-
-      <div class="paper-description" id="characterDescription">
-        Select a name from the archive to reveal the available records.
-        <br><br>
-        Some stories have not yet been written.
-      </div>
-
-      <div class="paper-meta" id="characterMeta">
-        ARCHIVE STATUS: UNRECORDED<br>
-        CLASSIFICATION: UNKNOWN
-      </div>
+    <div class="portrait" id="portrait">SELECT A CHARACTER<br>TO OPEN THEIR RECORD</div>
+    <article class="paper">
+      <small id="category">PERSONAL RECORD</small>
+      <h2 id="personName">The Unknown</h2>
+      <hr>
+      <p id="description">Chọn một nhân vật bên trái để mở hồ sơ và khám phá những ghi chép về họ.</p>
+      <div class="meta" id="meta">ARCHIVE STATUS: UNKNOWN<br>CLASSIFICATION: CHARACTER</div>
     </article>
   </div>
 </section>
 
-<!-- CREATURES -->
-<section id="creatures" class="page archive-page">
+<section id="creatures" class="page archive">
   <div class="eyebrow">Bestiary of the ancient world</div>
   <h1>QUÁI VẬT CỔ</h1>
-  <p class="archive-placeholder">
-    Những sinh vật tồn tại từ trước khi lịch sử được ghi chép.
-    Hồ sơ, hình minh họa và phân loại sẽ được cập nhật tại đây.
-  </p>
+  <p class="archive-intro">Những sinh vật tồn tại từ trước khi lịch sử được ghi chép. Hồ sơ về các hộ vệ cổ đại sẽ được bổ sung tại đây.</p>
 </section>
 
-<!-- HISTORY -->
-<section id="history" class="page archive-page">
+<section id="history" class="page archive">
   <div class="eyebrow">Fragments of forgotten ages</div>
   <h1>LỊCH SỬ HÌNH THÀNH</h1>
-  <p class="archive-placeholder">
-    Những ghi chép về nguồn gốc thế giới, các nền văn minh cổ
-    và những sự kiện đã bị thời gian vùi lấp.
-  </p>
+  <p class="archive-intro">Những ghi chép về các nền văn minh, thời đại và sự kiện đã bị thời gian vùi lấp.</p>
 </section>
 
-<!-- MAP -->
-<section id="map" class="page archive-page">
+<section id="map" class="page archive">
   <div class="eyebrow">Beyond the known lands</div>
   <h1>BẢN ĐỒ THẾ GIỚI</h1>
-  <p class="archive-placeholder">
-    Bản đồ các vùng đất, địa danh, hành trình và những khu vực
-    chưa được khám phá.
-  </p>
+  <p class="archive-intro">Những vùng đất, địa danh và hành trình xuyên qua Biển Cát Trắng.</p>
 </section>
 
-<!-- SHOP -->
-<section id="shop" class="page archive-page">
+<section id="shop" class="page archive">
   <div class="eyebrow">The official collection</div>
   <h1>THE SHOP</h1>
-  <div class="shop-message">ĐANG CẬP NHẬT</div>
+  <div class="shop">ĐANG CẬP NHẬT</div>
 </section>
 
-<footer class="footer">
+<footer>
   <strong>BEYOND THE DESERT</strong>
   <span>AN ARCHIVE OF A FORGOTTEN WORLD</span>
   <span>© BEYOND THE DESERT</span>
 </footer>
 
 <script>
-const characters = [
-  {
-    id: "rashid",
-    name: "Rashid",
-    category: "PERSONAL RECORD",
-    image: "images/characters/rashid.jpg",
-    description: "Hồ sơ nhân vật đang được biên soạn. Những ghi chép về hành trình và quá khứ sẽ được cập nhật tại đây.",
-    meta: "ARCHIVE STATUS: DRAFT\nCLASSIFICATION: CHARACTER"
-  },
-  {
-    id: "nisik",
-    name: "Nisik",
-    category: "PERSONAL RECORD",
-    image: "images/characters/nisik.jpg",
-    description: "Hồ sơ nhân vật đang được biên soạn. Những ghi chép về hành trình và quá khứ sẽ được cập nhật tại đây.",
-    meta: "ARCHIVE STATUS: DRAFT\nCLASSIFICATION: CHARACTER"
-  },
-  {
-    id: "noah",
-    name: "Noah",
-    category: "PERSONAL RECORD",
-    image: "images/characters/noah.jpg",
-    description: "Hồ sơ nhân vật đang được biên soạn. Những ghi chép về hành trình và quá khứ sẽ được cập nhật tại đây.",
-    meta: "ARCHIVE STATUS: DRAFT\nCLASSIFICATION: CHARACTER"
-  },
-  {
-    id: "yasir",
-    name: "Yasir",
-    category: "PERSONAL RECORD",
-    image: "images/characters/yasir.jpg",
-    description: "Hồ sơ nhân vật đang được biên soạn. Những ghi chép về hành trình và quá khứ sẽ được cập nhật tại đây.",
-    meta: "ARCHIVE STATUS: DRAFT\nCLASSIFICATION: CHARACTER"
-  }
+const people = [
+ {name:"Rashid",description:"Hồ sơ của Rashid đang được biên soạn. Những ghi chép về hành trình và quá khứ sẽ được cập nhật tại đây.",meta:"ARCHIVE STATUS: DRAFT\nCLASSIFICATION: CHARACTER"},
+ {name:"Nisik",description:"Hồ sơ của Nisik đang được biên soạn. Những ghi chép về hành trình và quá khứ sẽ được cập nhật tại đây.",meta:"ARCHIVE STATUS: DRAFT\nCLASSIFICATION: CHARACTER"},
+ {name:"Noah",description:"Hồ sơ của Noah đang được biên soạn. Những ghi chép về hành trình và quá khứ sẽ được cập nhật tại đây.",meta:"ARCHIVE STATUS: DRAFT\nCLASSIFICATION: CHARACTER"},
+ {name:"Yasir",description:"Hồ sơ của Yasir đang được biên soạn. Những ghi chép về hành trình và quá khứ sẽ được cập nhật tại đây.",meta:"ARCHIVE STATUS: DRAFT\nCLASSIFICATION: CHARACTER"}
 ];
 
-function renderCharacterList(list = characters) {
-  const container = document.getElementById("characterList");
-  container.innerHTML = "";
-
-  if (!list.length) {
-    container.innerHTML = '<div class="empty-note">Không tìm thấy nhân vật.</div>';
-    return;
-  }
-
-  list.forEach((character, index) => {
-    const button = document.createElement("button");
-    button.className = "character-item";
-    button.innerHTML = `
-      <img class="character-thumb" src="${character.image}"
-           alt="${character.name}"
-           onerror="this.style.visibility='hidden'">
-      <span>${character.name}</span>
-    `;
-    button.addEventListener("click", () => selectCharacter(character.id));
-    container.appendChild(button);
-  });
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(id);
+ if(page) page.classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button) button.classList.add("active");
+ else {
+  const navButton=[...document.querySelectorAll("nav button")].find(b=>b.getAttribute("onclick").includes("'"+id+"'"));
+  if(navButton)navButton.classList.add("active");
+ }
+ document.getElementById("navigation").classList.remove("open");
+ window.scrollTo(0,0);
 }
 
-function selectCharacter(id) {
-  const character = characters.find(item => item.id === id);
-  if (!character) return;
-
-  document.getElementById("characterCategory").textContent = character.category;
-  document.getElementById("characterName").textContent = character.name;
-  document.getElementById("characterDescription").textContent = character.description;
-  document.getElementById("characterMeta").innerHTML =
-    character.meta.replace(/\n/g, "<br>");
-
-  const stage = document.getElementById("characterStage");
-  stage.innerHTML = "";
-
-  const image = document.createElement("img");
-  image.className = "character-portrait";
-  image.src = character.image;
-  image.alt = character.name;
-
-  image.onerror = () => {
-    stage.innerHTML = `
-      <div class="portrait-placeholder">
-        PORTRAIT NOT FOUND<br>
-        ${character.name.toUpperCase()}<br>
-        <small>Place the character image in the images/characters folder.</small>
-      </div>
-    `;
-  };
-
-  stage.appendChild(image);
-
-  document.querySelectorAll(".character-item").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.textContent.trim() === character.name
-    );
-  });
+function toggleMenu(){
+ document.getElementById("navigation").classList.toggle("open");
 }
 
-function filterCharacters() {
-  const keyword = document.getElementById("characterSearch")
-    .value.toLowerCase().trim();
-
-  const filtered = characters.filter(character =>
-    character.name.toLowerCase().includes(keyword)
-  );
-
-  renderCharacterList(filtered);
+function selectPerson(name){
+ const person=people.find(p=>p.name===name);
+ if(!person)return;
+ document.getElementById("category").textContent="PERSONAL RECORD";
+ document.getElementById("personName").textContent=person.name;
+ document.getElementById("description").textContent=person.description;
+ document.getElementById("meta").innerHTML=person.meta.replace(/\n/g,"<br>");
+ document.getElementById("portrait").textContent=person.name.toUpperCase()+"\n\nPORTRAIT NOT ADDED";
+ document.querySelectorAll(".person").forEach(b=>b.classList.toggle("selected",b.textContent===name));
 }
 
-function showPage(pageId) {
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
-  });
-
-  const page = document.getElementById(pageId);
-  if (page) page.classList.add("active");
-
-  document.querySelectorAll(".nav button").forEach(button => {
-    button.classList.toggle("active", button.dataset.page === pageId);
-  });
-
-  document.getElementById("mainNav").classList.remove("open");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+function renderPeople(list=people){
+ const container=document.getElementById("peopleList");
+ container.innerHTML="";
+ if(!list.length){container.textContent="Không tìm thấy nhân vật.";return;}
+ list.forEach(p=>{
+  const button=document.createElement("button");
+  button.className="person";
+  button.textContent=p.name;
+  button.addEventListener("click",()=>selectPerson(p.name));
+  container.appendChild(button);
+ });
 }
 
-function toggleMenu() {
-  document.getElementById("mainNav").classList.toggle("open");
+function filterPeople(){
+ const value=document.getElementById("search").value.toLowerCase();
+ renderPeople(people.filter(p=>p.name.toLowerCase().includes(value)));
 }
 
-renderCharacterList();
+renderPeople();
 </script>
-
-<script>
-/* =====================================
-   BEYOND THE DESERT — WEBSITE DATA
-===================================== */
-
-const defaultData = {
-  settings: {
-    logo: "BEYOND THE DESERT",
-    eyebrow: "AN ANCIENT WORLD • A LOST TRUTH",
-    title: "BEYOND<br>THE DESERT",
-    description: "Có những bí mật đã ngủ yên dưới lớp cát hàng nghìn năm. Một hành trình bắt đầu từ sa mạc, nơi những dấu tích cổ xưa dẫn lối đến sự thật nằm ngoài thế giới mà con người từng biết.",
-    button: "KHÁM PHÁ THẾ GIỚI",
-    introTitle: "Kho lưu trữ thế giới",
-    introDescription: "Một nơi ghi chép những con người, sinh vật, vùng đất và dấu tích của một nền văn minh đã bị thời gian vùi lấp.",
-    heroImage: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2000&q=85",
-    footer: "BEYOND THE DESERT — THE WORLD ARCHIVE",
-    headingFont: "Cinzel",
-    bodyFont: "Inter",
-    gold: "#c6a66a",
-    background: "#090d13",
-    textColor: "#eee9dc",
-    overlay: 85
-  },
-  categories: [
-    {id:"characters",name:"Nhân vật",description:"Những con người trên hành trình vượt qua sa mạc."},
-    {id:"creatures",name:"Quái vật cổ",description:"Những sinh vật khổng lồ và bí ẩn cổ xưa."},
-    {id:"history",name:"Lịch sử",description:"Những ghi chép về thế giới và nền văn minh đã mất."},
-    {id:"map",name:"Map",description:"Những vùng đất và địa điểm trong thế giới."}
-  ],
-  entries: []
-};
-
-function cloneData(data) {
-  return JSON.parse(JSON.stringify(data));
-}
-
-function loadData(key, fallback) {
-  try {
-    const value = localStorage.getItem(key);
-    return value ? JSON.parse(value) : cloneData(fallback);
-  } catch(error) {
-    return cloneData(fallback);
-  }
-}
-
-let publishedData = loadData("btd_published", defaultData);
-let draftData = loadData("btd_draft", publishedData);
-let activeData = publishedData;
-let activeTab = "appearance";
-let editingEntryId = null;
-let isPreviewing = false;
-
-function saveDraft() {
-  localStorage.setItem("btd_draft", JSON.stringify(draftData));
-  updatePublishStatus();
-}
-
-function updatePublishStatus() {
-  const el = document.getElementById("publishStatus");
-  if(el) {
-    el.textContent = "Bản nháp đã được lưu trên trình duyệt.";
-  }
-}
-
-/* =====================================
-   PUBLIC WEBSITE
-===================================== */
-
-function showPage(pageId) {
-  document.getElementById("homePage").classList.add("hidden");
-  document.getElementById("categoryPage").classList.add("hidden");
-  document.getElementById("detailPage").classList.add("hidden");
-  document.getElementById("shopPage").classList.add("hidden");
-
-  if(pageId === "home") {
-    document.getElementById("homePage").classList.remove("hidden");
-  } else if(pageId === "shop") {
-    document.getElementById("shopPage").classList.remove("hidden");
-  } else {
-    renderCategoryPage(pageId);
-    document.getElementById("categoryPage").classList.remove("hidden");
-  }
-
-  window.scrollTo(0,0);
-}
-
-function renderWebsite(data) {
-  activeData = data;
-  const s = data.settings;
-
-  document.documentElement.style.setProperty("--gold",s.gold);
-  document.documentElement.style.setProperty("--bg",s.background);
-  document.documentElement.style.setProperty("--text",s.textColor);
-  document.documentElement.style.setProperty("--heading-font",`'${s.headingFont}',serif`);
-  document.documentElement.style.setProperty("--body-font",`'${s.bodyFont}',sans-serif`);
-
-  document.getElementById("siteLogo").textContent = s.logo;
-  document.getElementById("heroEyebrow").textContent = s.eyebrow;
-  document.getElementById("heroTitle").innerHTML = s.title;
-  document.getElementById("heroDescription").textContent = s.description;
-  document.getElementById("heroButton").textContent = s.button;
-  document.getElementById("introTitle").textContent = s.introTitle;
-  document.getElementById("introDescription").textContent = s.introDescription;
-  document.getElementById("siteFooter").textContent = s.footer;
-
-  document.getElementById("heroSection").style.backgroundImage =
-    `linear-gradient(90deg,rgba(9,13,19,${s.overlay/100}) 0%,rgba(9,13,19,${s.overlay/100}) 45%,rgba(9,13,19,.25) 100%),url("${s.heroImage}")`;
-
-  renderNavigation(data);
-  renderFeatured(data);
-}
-
-function renderNavigation(data) {
-  const nav = document.getElementById("mainNav");
-  nav.innerHTML = "";
-
-  const home = document.createElement("button");
-  home.textContent = "TRANG CHỦ";
-  home.onclick = () => showPage("home");
-  nav.appendChild(home);
-
-  data.categories.forEach(category => {
-    const button = document.createElement("button");
-    button.textContent = category.name.toUpperCase();
-    button.onclick = () => showPage(category.id);
-    nav.appendChild(button);
-  });
-
-  const shop = document.createElement("button");
-  shop.textContent = "SHOP";
-  shop.onclick = () => showPage("shop");
-  nav.appendChild(shop);
-
-  const admin = document.createElement("button");
-  admin.textContent = "QUẢN TRỊ";
-  admin.className = "admin-button";
-  admin.onclick = openAdmin;
-  nav.appendChild(admin);
-}
-
-function renderFeatured(data) {
-  const el = document.getElementById("featuredCards");
-  const items = data.entries.slice(0,3);
-
-  el.innerHTML = "";
-
-  if(items.length === 0) {
-    el.innerHTML = '<p class="small">Nội dung sẽ được cập nhật tại đây.</p>';
-    return;
-  }
-
-  items.forEach(item => el.appendChild(createCard(item)));
-}
-
-function createCard(item) {
-  const card = document.createElement("article");
-  card.className = "card";
-
-  if(item.image) {
-    const image = document.createElement("img");
-    image.src = item.image;
-    image.alt = item.title;
-    card.appendChild(image);
-  }
-
-  const body = document.createElement("div");
-  body.className = "card-body";
-
-  const title = document.createElement("h3");
-  title.textContent = item.title;
-
-  const description = document.createElement("p");
-  description.textContent = item.summary || "";
-
-  body.append(title,description);
-  card.appendChild(body);
-
-  card.onclick = () => openDetail(item.id);
-  return card;
-}
-
-function renderCategoryPage(categoryId) {
-  const category = activeData.categories.find(c => c.id === categoryId);
-  const page = document.getElementById("categoryPage");
-
-  if(!category) {
-    page.innerHTML = "<h2>Không tìm thấy danh mục.</h2>";
-    return;
-  }
-
-  page.innerHTML = "";
-
-  const heading = document.createElement("div");
-  heading.className = "section-heading";
-
-  const eyebrow = document.createElement("div");
-  eyebrow.className = "eyebrow";
-  eyebrow.textContent = "WORLD ARCHIVE";
-
-  const title = document.createElement("h2");
-  title.textContent = category.name;
-
-  const description = document.createElement("p");
-  description.textContent = category.description || "";
-
-  heading.append(eyebrow,title,description);
-
-  const cards = document.createElement("div");
-  cards.className = "cards";
-
-  const items = activeData.entries.filter(e => e.category === categoryId);
-
-  if(items.length === 0) {
-    cards.innerHTML = '<p class="small">Chưa có nội dung trong danh mục này.</p>';
-  } else {
-    items.forEach(item => cards.appendChild(createCard(item)));
-  }
-
-  page.append(heading,cards);
-}
-
-function openDetail(id) {
-  const item = activeData.entries.find(e => e.id === id);
-  if(!item) return;
-
-  document.getElementById("homePage").classList.add("hidden");
-  document.getElementById("categoryPage").classList.add("hidden");
-  document.getElementById("shopPage").classList.add("hidden");
-
-  const page = document.getElementById("detailPage");
-  page.innerHTML = "";
-
-  const wrapper = document.createElement("div");
-  wrapper.className = "detail";
-
-  const back = document.createElement("button");
-  back.className = "back-button";
-  back.textContent = "← QUAY LẠI";
-  back.onclick = () => showPage(item.category);
-
-  const title = document.createElement("h2");
-  title.textContent = item.title;
-
-  const body = document.createElement("p");
-  body.textContent = item.body || item.summary || "";
-
-  wrapper.append(back,title);
-
-  if(item.image) {
-    const image = document.createElement("img");
-    image.src = item.image;
-    wrapper.appendChild(image);
-  }
-
-  wrapper.appendChild(body);
-  page.appendChild(wrapper);
-  page.classList.remove("hidden");
-  window.scrollTo(0,0);
-}
-
-/* =====================================
-   ADMIN — OPEN / CLOSE
-===================================== */
-
-function openAdmin() {
-  if(isPreviewing) return;
-
-  document.getElementById("publicSite").classList.add("hidden");
-  document.getElementById("siteHeader").classList.add("hidden");
-  document.getElementById("siteFooter").classList.add("hidden");
-  document.getElementById("adminPanel").classList.remove("hidden");
-
-  adminTab("appearance");
-  window.scrollTo(0,0);
-}
-
-function closeAdmin() {
-  if(isPreviewing) {
-    stopPreview();
-    return;
-  }
-
-  document.getElementById("adminPanel").classList.add("hidden");
-  document.getElementById("publicSite").classList.remove("hidden");
-  document.getElementById("siteHeader").classList.remove("hidden");
-  document.getElementById("siteFooter").classList.remove("hidden");
-
-  renderWebsite(publishedData);
-  showPage("home");
-}
-
-function adminTab(tab) {
-  activeTab = tab;
-
-  if(tab === "appearance") renderAppearanceEditor();
-  if(tab === "content") renderContentManager();
-  if(tab === "categories") renderCategoryManager();
-  if(tab === "navigation") renderNavigationManager();
-  if(tab === "history") renderPublishManager();
-}
-</script>
-
-<script>
-/* =====================================
-   APPEARANCE EDITOR — CHỈNH GIAO DIỆN
-===================================== */
-
-function renderAppearanceEditor() {
-  const s = draftData.settings;
-  const el = document.getElementById("adminContent");
-
-  el.innerHTML = `
-    <h2>Chỉnh sửa giao diện và trang chủ</h2>
-    <p class="small">Mọi thay đổi tại đây sẽ được lưu thành bản nháp.</p>
-
-    <h3>Thương hiệu</h3>
-    <div class="field">
-      <label>Tên website / Logo chữ</label>
-      <input id="editLogo" value="${escapeValue(s.logo)}">
-    </div>
-
-    <h3>Banner trang chủ</h3>
-    <div class="field">
-      <label>Dòng chữ nhỏ phía trên</label>
-      <input id="editEyebrow" value="${escapeValue(s.eyebrow)}">
-    </div>
-    <div class="field">
-      <label>Tiêu đề lớn</label>
-      <textarea id="editTitle">${escapeValue(s.title.replace(/<br>/g,"\n"))}</textarea>
-      <p class="small">Muốn xuống dòng, bạn nhấn Enter trong ô này.</p>
-    </div>
-    <div class="field">
-      <label>Đoạn giới thiệu</label>
-      <textarea id="editDescription">${escapeValue(s.description)}</textarea>
-    </div>
-    <div class="field">
-      <label>Chữ trên nút bấm</label>
-      <input id="editButton" value="${escapeValue(s.button)}">
-    </div>
-
-    <div class="field">
-      <label>Đường dẫn ảnh nền banner</label>
-      <input id="editHeroImage" value="${escapeValue(s.heroImage)}">
-      <p class="small">Bạn có thể dán đường dẫn ảnh trực tuyến vào đây.</p>
-    </div>
-
-    <div class="field">
-      <label>Hoặc tải ảnh nền từ máy tính</label>
-      <input type="file" id="uploadHeroImage" accept="image/*">
-      <img id="heroImagePreview" class="image-preview" src="${escapeValue(s.heroImage)}">
-    </div>
-
-    <div class="field">
-      <label>Độ tối của lớp phủ ảnh: <span id="overlayValue">${s.overlay}%</span></label>
-      <input type="range" id="editOverlay" min="0" max="100" value="${s.overlay}">
-    </div>
-
-    <h3>Phần giới thiệu bên dưới banner</h3>
-    <div class="field">
-      <label>Tiêu đề</label>
-      <input id="editIntroTitle" value="${escapeValue(s.introTitle)}">
-    </div>
-    <div class="field">
-      <label>Nội dung</label>
-      <textarea id="editIntroDescription">${escapeValue(s.introDescription)}</textarea>
-    </div>
-
-    <h3>Font chữ</h3>
-    <div class="field">
-      <label>Font tiêu đề</label>
-      <select id="editHeadingFont">
-        ${fontOptions(s.headingFont)}
-      </select>
-    </div>
-    <div class="field">
-      <label>Font nội dung</label>
-      <select id="editBodyFont">
-        ${fontOptions(s.bodyFont)}
-      </select>
-    </div>
-
-    <h3>Màu sắc website</h3>
-    <div class="field">
-      <label>Màu nhấn chính</label>
-      <input type="color" id="editGold" value="${s.gold}">
-    </div>
-    <div class="field">
-      <label>Màu nền</label>
-      <input type="color" id="editBackground" value="${s.background}">
-    </div>
-    <div class="field">
-      <label>Màu chữ</label>
-      <input type="color" id="editTextColor" value="${s.textColor}">
-    </div>
-
-    <h3>Chân trang</h3>
-    <div class="field">
-      <label>Nội dung chân trang</label>
-      <input id="editFooter" value="${escapeValue(s.footer)}">
-    </div>
-
-    <button class="action" onclick="saveAppearance()">LƯU BẢN NHÁP</button>
-    <button class="secondary" onclick="previewDraft()">XEM TRƯỚC</button>
-    <p id="appearanceStatus" class="small"></p>
-  `;
-
-  document.getElementById("uploadHeroImage").onchange = function() {
-    const file = this.files[0];
-    if(!file) return;
-
-    if(file.size > 2 * 1024 * 1024) {
-      alert("Ảnh lớn hơn 2MB. Hãy chọn ảnh nhỏ hơn để tránh đầy bộ nhớ trình duyệt.");
-      this.value = "";
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      document.getElementById("editHeroImage").value = reader.result;
-      document.getElementById("heroImagePreview").src = reader.result;
-    };
-    reader.readAsDataURL(file);
-  };
-
-  document.getElementById("editOverlay").oninput = function() {
-    document.getElementById("overlayValue").textContent = this.value + "%";
-  };
-}
-
-function fontOptions(selected) {
-  const fonts = [
-    "Cinzel","Inter","Arial","Georgia",
-    "Times New Roman","Trebuchet MS","Verdana"
-  ];
-
-  return fonts.map(font =>
-    `<option value="${font}" ${font===selected?"selected":""}>${font}</option>`
-  ).join("");
-}
-
-function escapeValue(value) {
-  return String(value ?? "").replace(/[&<>"']/g, character => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[character]);
-}
-
-function saveAppearance() {
-  const s = draftData.settings;
-
-  s.logo = document.getElementById("editLogo").value;
-  s.eyebrow = document.getElementById("editEyebrow").value;
-  s.title = document.getElementById("editTitle").value.replace(/\n/g,"<br>");
-  s.description = document.getElementById("editDescription").value;
-  s.button = document.getElementById("editButton").value;
-  s.heroImage = document.getElementById("editHeroImage").value;
-  s.overlay = Number(document.getElementById("editOverlay").value);
-  s.introTitle = document.getElementById("editIntroTitle").value;
-  s.introDescription = document.getElementById("editIntroDescription").value;
-  s.headingFont = document.getElementById("editHeadingFont").value;
-  s.bodyFont = document.getElementById("editBodyFont").value;
-  s.gold = document.getElementById("editGold").value;
-  s.background = document.getElementById("editBackground").value;
-  s.textColor = document.getElementById("editTextColor").value;
-  s.footer = document.getElementById("editFooter").value;
-
-  saveDraft();
-
-  document.getElementById("appearanceStatus").textContent =
-    "Đã lưu bản nháp. Website công khai chưa thay đổi.";
-}
-
-/* =====================================
-   CONTENT MANAGER — BÀI VIẾT
-===================================== */
-
-function renderContentManager() {
-  const el = document.getElementById("adminContent");
-
-  el.innerHTML = `
-    <h2>Quản lý nội dung</h2>
-    <p class="small">Thêm và chỉnh sửa nhân vật, quái vật, lịch sử và địa điểm.</p>
-    <button class="action" onclick="renderEntryEditor()">+ TẠO NỘI DUNG MỚI</button>
-    <div id="entryList"></div>
-  `;
-
-  const list = document.getElementById("entryList");
-
-  if(draftData.entries.length === 0) {
-    list.innerHTML = '<p class="small">Chưa có bài viết nào.</p>';
-    return;
-  }
-
-  draftData.entries.forEach(item => {
-    const category = draftData.categories.find(c => c.id === item.category);
-    const row = document.createElement("div");
-    row.className = "item-row";
-
-    const info = document.createElement("div");
-    const title = document.createElement("b");
-    title.textContent = item.title;
-    const desc = document.createElement("div");
-    desc.className = "small";
-    desc.textContent = category ? category.name : "Chưa phân loại";
-    info.append(title,desc);
-
-    const actions = document.createElement("div");
-    const edit = document.createElement("button");
-    edit.className = "secondary";
-    edit.textContent = "Sửa";
-    edit.onclick = () => renderEntryEditor(item.id);
-
-    const del = document.createElement("button");
-    del.className = "action danger";
-    del.textContent = "Xóa";
-    del.onclick = () => deleteEntry(item.id);
-
-    actions.append(edit,del);
-    row.append(info,actions);
-    list.appendChild(row);
-  });
-}
-
-function renderEntryEditor(id = null) {
-  editingEntryId = id;
-  const item = draftData.entries.find(e => e.id === id) || {};
-  const el = document.getElementById("adminContent");
-
-  el.innerHTML = `
-    <h2>${id ? "Chỉnh sửa bài viết" : "Tạo bài viết mới"}</h2>
-
-    <div class="field">
-      <label>Tên nội dung</label>
-      <input id="entryTitle" value="${escapeValue(item.title || "")}">
-    </div>
-
-    <div class="field">
-      <label>Danh mục</label>
-      <select id="entryCategory">
-        ${draftData.categories.map(c =>
-          `<option value="${c.id}" ${item.category===c.id?"selected":""}>${escapeValue(c.name)}</option>`
-        ).join("")}
-      </select>
-    </div>
-
-    <div class="field">
-      <label>Mô tả ngắn</label>
-      <textarea id="entrySummary">${escapeValue(item.summary || "")}</textarea>
-    </div>
-
-    <div class="field">
-      <label>Nội dung chi tiết</label>
-      <textarea id="entryBody">${escapeValue(item.body || "")}</textarea>
-    </div>
-
-    <div class="field">
-      <label>Đường dẫn ảnh</label>
-      <input id="entryImageURL" value="${escapeValue(item.image || "")}">
-    </div>
-
-    <div class="field">
-      <label>Hoặc tải ảnh từ máy tính (tối đa 2MB)</label>
-      <input type="file" id="entryImageFile" accept="image/*">
-      ${item.image ? `<img class="image-preview" src="${escapeValue(item.image)}">` : ""}
-    </div>
-
-    <button class="action" onclick="saveEntry()">LƯU BẢN NHÁP</button>
-    <button class="secondary" onclick="renderContentManager()">QUAY LẠI</button>
-  `;
-
-  document.getElementById("entryImageFile").onchange = function() {
-    const file = this.files[0];
-    if(!file) return;
-
-    if(file.size > 2 * 1024 * 1024) {
-      alert("Ảnh quá lớn. Hãy chọn ảnh dưới 2MB.");
-      this.value = "";
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      document.getElementById("entryImageURL").value = reader.result;
-    };
-    reader.readAsDataURL(file);
-  };
-}
-
-function saveEntry() {
-  const title = document.getElementById("entryTitle").value.trim();
-  if(!title) {
-    alert("Bạn chưa nhập tên nội dung.");
-    return;
-  }
-
-  const item = {
-    id: editingEntryId || "entry-" + Date.now(),
-    title,
-    category: document.getElementById("entryCategory").value,
-    summary: document.getElementById("entrySummary").value,
-    body: document.getElementById("entryBody").value,
-    image: document.getElementById("entryImageURL").value
-  };
-
-  if(editingEntryId) {
-    const index = draftData.entries.findIndex(e => e.id === editingEntryId);
-    draftData.entries[index] = item;
-  } else {
-    draftData.entries.push(item);
-  }
-
-  saveDraft();
-  renderContentManager();
-}
-
-function deleteEntry(id) {
-  if(!confirm("Bạn có chắc muốn xóa nội dung này khỏi bản nháp?")) return;
-
-  draftData.entries = draftData.entries.filter(e => e.id !== id);
-  saveDraft();
-  renderContentManager();
-}
-
-/* =====================================
-   CATEGORY MANAGER — DANH MỤC
-===================================== */
-
-function renderCategoryManager() {
-  const el = document.getElementById("adminContent");
-
-  el.innerHTML = `
-    <h2>Quản lý danh mục</h2>
-    <p class="small">Thêm hoặc xóa mục tra cứu trên thanh điều hướng.</p>
-    <div id="categoryList"></div>
-
-    <h3>Thêm danh mục mới</h3>
-    <div class="field">
-      <label>Tên danh mục</label>
-      <input id="newCategoryName" placeholder="Ví dụ: Địa danh">
-    </div>
-    <div class="field">
-      <label>Mô tả danh mục</label>
-      <textarea id="newCategoryDescription"></textarea>
-    </div>
-    <button class="action" onclick="addCategory()">THÊM DANH MỤC</button>
-  `;
-
-  const list = document.getElementById("categoryList");
-
-  draftData.categories.forEach(category => {
-    const row = document.createElement("div");
-    row.className = "item-row";
-
-    const name = document.createElement("b");
-    name.textContent = category.name;
-
-    const edit = document.createElement("button");
-    edit.className = "secondary";
-    edit.textContent = "Sửa tên";
-    edit.onclick = () => {
-      const newName = prompt("Tên danh mục mới:",category.name);
-      if(newName && newName.trim()) {
-        category.name = newName.trim();
-        saveDraft();
-        renderCategoryManager();
-      }
-    };
-
-    const del = document.createElement("button");
-    del.className = "action danger";
-    del.textContent = "Xóa";
-    del.onclick = () => deleteCategory(category.id);
-
-    const actions = document.createElement("div");
-    actions.append(edit,del);
-    row.append(name,actions);
-    list.appendChild(row);
-  });
-}
-
-function addCategory() {
-  const name = document.getElementById("newCategoryName").value.trim();
-  const description = document.getElementById("newCategoryDescription").value.trim();
-
-  if(!name) {
-    alert("Bạn cần nhập tên danh mục.");
-    return;
-  }
-
-  const id = "category-" + Date.now();
-
-  draftData.categories.push({id,name,description});
-  saveDraft();
-  renderCategoryManager();
-}
-
-function deleteCategory(id) {
-  if(draftData.entries.some(e => e.category === id)) {
-    alert("Danh mục này đang có bài viết. Hãy chuyển hoặc xóa các bài viết trước.");
-    return;
-  }
-
-  if(!confirm("Bạn có chắc muốn xóa danh mục này?")) return;
-
-  draftData.categories = draftData.categories.filter(c => c.id !== id);
-  saveDraft();
-  renderCategoryManager();
-}
-
-/* =====================================
-   NAVIGATION MANAGER
-===================================== */
-
-function renderNavigationManager() {
-  const el = document.getElementById("adminContent");
-
-  el.innerHTML = `
-    <h2>Thanh điều hướng</h2>
-    <p class="small">Bạn có thể đổi thứ tự các danh mục bằng các nút mũi tên.</p>
-    <div id="navigationList"></div>
-  `;
-
-  const list = document.getElementById("navigationList");
-
-  draftData.categories.forEach((category,index) => {
-    const row = document.createElement("div");
-    row.className = "item-row";
-
-    const name = document.createElement("b");
-    name.textContent = category.name;
-
-    const controls = document.createElement("div");
-
-    const up = document.createElement("button");
-    up.className = "secondary";
-    up.textContent = "↑";
-    up.disabled = index === 0;
-    up.onclick = () => moveCategory(index,-1);
-
-    const down = document.createElement("button");
-    down.className = "secondary";
-    down.textContent = "↓";
-    down.disabled = index === draftData.categories.length-1;
-    down.onclick = () => moveCategory(index,1);
-
-    controls.append(up,down);
-    row.append(name,controls);
-    list.appendChild(row);
-  });
-}
-
-function moveCategory(index,direction) {
-  const newIndex = index + direction;
-  if(newIndex < 0 || newIndex >= draftData.categories.length) return;
-
-  const items = draftData.categories;
-  [items[index],items[newIndex]] = [items[newIndex],items[index]];
-
-  saveDraft();
-  renderNavigationManager();
-}
-
-/* =====================================
-   DRAFT PREVIEW — XEM TRƯỚC
-===================================== */
-
-function previewDraft() {
-  saveDraft();
-  isPreviewing = true;
-
-  document.getElementById("adminPanel").classList.add("hidden");
-  document.getElementById("publicSite").classList.remove("hidden");
-  document.getElementById("siteHeader").classList.remove("hidden");
-  document.getElementById("siteFooter").classList.remove("hidden");
-
-  renderWebsite(draftData);
-  showPage("home");
-
-  let exit = document.getElementById("previewExit");
-
-  if(!exit) {
-    exit = document.createElement("button");
-    exit.id = "previewExit";
-    exit.textContent = "← QUAY LẠI QUẢN TRỊ";
-    exit.style.cssText =
-      "position:fixed;z-index:999;bottom:20px;right:20px;background:#c6a66a;color:#111;border:0;padding:15px 20px;font-weight:bold";
-    exit.onclick = stopPreview;
-    document.body.appendChild(exit);
-  }
-
-  exit.classList.remove("hidden");
-}
-
-function stopPreview() {
-  isPreviewing = false;
-
-  const exit = document.getElementById("previewExit");
-  if(exit) exit.classList.add("hidden");
-
-  document.getElementById("publicSite").classList.add("hidden");
-  document.getElementById("siteHeader").classList.add("hidden");
-  document.getElementById("siteFooter").classList.add("hidden");
-  document.getElementById("adminPanel").classList.remove("hidden");
-
-  renderWebsite(publishedData);
-  adminTab(activeTab);
-}
-
-/* =====================================
-   PUBLISH — XUẤT BẢN
-===================================== */
-
-function publishDraft() {
-  if(!confirm("Bạn có chắc muốn xuất bản toàn bộ bản nháp? Website công khai sẽ được cập nhật.")) return;
-
-  publishedData = cloneData(draftData);
-
-  localStorage.setItem("btd_published",JSON.stringify(publishedData));
-  localStorage.setItem("btd_draft",JSON.stringify(draftData));
-
-  alert("Đã xuất bản trên trình duyệt này.");
-
-  if(isPreviewing) stopPreview();
-
-  renderPublishManager();
-}
-
-function renderPublishManager() {
-  const el = document.getElementById("adminContent");
-
-  el.innerHTML = `
-    <h2>Trạng thái xuất bản</h2>
-    <p class="status-live">● Phiên bản công khai hiện tại đã được lưu.</p>
-    <p class="status-draft">● Bản nháp đang được lưu riêng.</p>
-    <p class="small" id="publishStatus">
-      Bản nháp được lưu trên trình duyệt này.
-    </p>
-
-    <div class="preview-box">
-      <h3>Quy trình cập nhật website</h3>
-      <p class="small">
-        1. Chỉnh sửa nội dung hoặc giao diện.<br>
-        2. Nhấn Lưu bản nháp.<br>
-        3. Nhấn Xem trước bản nháp để kiểm tra.<br>
-        4. Nếu đã hài lòng, quay lại quản trị và nhấn Publish.
-      </p>
-    </div>
-
-    <button class="secondary" onclick="previewDraft()">XEM TRƯỚC BẢN NHÁP</button>
-    <button class="action" onclick="publishDraft()">PUBLISH WEBSITE</button>
-  `;
-}
-
-/* =====================================
-   START WEBSITE
-===================================== */
-
-renderWebsite(publishedData);
-showPage("home");
-
-</script>
-</body>
-</html>
-
 </body>
 </html>
