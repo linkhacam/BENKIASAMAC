@@ -4,240 +4,969 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Beyond the Desert — World Archive</title>
+<title>Beyond the Desert — The World Archive</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
-
 :root {
-  --bg:#090d13;
-  --panel:#111923;
-  --gold:#c6a66a;
-  --text:#eee9dc;
-  --muted:#aaa69b;
-  --line:#34332d;
-  --heading-font:'Cinzel',serif;
-  --body-font:'Inter',sans-serif;
+  --gold: #c9ad76;
+  --gold-light: #e5d3a7;
+  --blue: #48b9c4;
+  --ink: #080d13;
+  --panel: #101923;
+  --paper: #e5dfcf;
+  --paper-ink: #302b24;
+  --muted: #a6a9a7;
 }
 
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:var(--body-font);
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: #eee;
+  font-family: Inter, sans-serif;
 }
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-header{
-  position:sticky;top:0;z-index:10;
-  display:flex;align-items:center;justify-content:space-between;
-  flex-wrap:wrap;gap:15px;padding:18px 5%;
-  background:#090d13ed;border-bottom:1px solid #ffffff20;
+
+button, input { font: inherit; }
+
+button { cursor: pointer; }
+
+.topbar {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5vw;
+  background: linear-gradient(180deg, rgba(4,9,15,.94), rgba(4,9,15,.18));
+  border-bottom: 1px solid rgba(255,255,255,.08);
 }
-.logo{
-  color:var(--gold);font-family:var(--heading-font);
-  letter-spacing:3px;font-size:18px;
+
+.brand {
+  font-family: Cinzel, serif;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--gold-light);
+  text-decoration: none;
+  font-size: 17px;
+  white-space: nowrap;
 }
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav button{
-  color:var(--text);background:none;border:0;
-  font-size:11px;letter-spacing:1px;
+
+.nav {
+  display: flex;
+  gap: 32px;
+  align-items: center;
 }
-nav button:hover{color:var(--gold)}
-.admin-button{
-  border:1px solid var(--gold);padding:10px 14px;
+
+.nav button {
+  color: #e4e7e6;
+  border: 0;
+  background: none;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: .25s;
 }
-.hero{
-  min-height:650px;display:flex;align-items:center;
-  padding:100px 9%;
+
+.nav button:hover,
+.nav button.active { color: var(--gold-light); }
+
+.admin-link {
+  border: 1px solid rgba(229,211,167,.55);
+  border-radius: 30px;
+  padding: 10px 22px;
+  color: var(--gold-light);
+  background: rgba(0,0,0,.18);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.menu-toggle {
+  display: none;
+  color: white;
+  background: none;
+  border: 0;
+  font-size: 24px;
+}
+
+.page { display: none; min-height: 100vh; }
+.page.active { display: block; }
+
+/* HOME */
+
+.home-hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
   background:
-  linear-gradient(90deg,#090d13 0%,#090d13d9 45%,#090d1340 100%),
-  url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2000&q=85') center/cover;
-}
-.hero-content{max-width:650px}
-.eyebrow{color:var(--gold);letter-spacing:5px;font-size:11px}
-h1,h2,h3{font-family:var(--heading-font);font-weight:500}
-.hero h1{font-size:clamp(45px,7vw,85px);line-height:1.1;margin:25px 0}
-.hero p{color:#c5beaf;line-height:1.9;max-width:560px}
-.gold-button{
-  background:var(--gold);color:#111;border:0;
-  padding:14px 24px;margin-top:18px;letter-spacing:1px;
-}
-.section{padding:75px 8%;max-width:1500px;margin:auto}
-.section-heading{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:30px}
-.section-heading h2{font-size:34px;margin:12px 0}
-.section-heading p{color:var(--muted);line-height:1.8}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
-.card{background:var(--panel);border:1px solid #ffffff18;overflow:hidden;cursor:pointer}
-.card img{width:100%;height:220px;object-fit:cover;display:block}
-.card-body{padding:20px}
-.card h3{color:var(--gold);font-size:19px}
-.card p{font-size:13px;line-height:1.7;color:var(--muted)}
-.page{min-height:65vh}
-.hidden{display:none!important}
-.detail{max-width:850px;margin:auto}
-.detail img{width:100%;max-height:480px;object-fit:cover;margin:25px 0}
-.detail p{white-space:pre-wrap;line-height:2;color:#c7c1b5}
-.back-button{
-  padding:10px 16px;background:none;color:var(--gold);
-  border:1px solid var(--line);margin-bottom:20px;
-}
-.shop{text-align:center;padding:130px 20px}
-.shop h2{font-size:42px;color:var(--gold)}
-.shop p{letter-spacing:5px;color:var(--muted)}
-footer{
-  padding:40px;text-align:center;border-top:1px solid var(--line);
-  color:#777;font-size:11px;letter-spacing:2px;
+    linear-gradient(90deg, rgba(3,9,17,.92) 0%, rgba(3,9,17,.68) 43%, rgba(3,9,17,.12) 100%),
+    linear-gradient(0deg, rgba(3,9,17,.8), transparent 40%),
+    url("images/home-hero.jpg") center/cover no-repeat,
+    #102536;
 }
 
-/* ADMIN */
-#adminPanel{
-  min-height:100vh;background:#0b1119;padding:45px 5%;
+.home-hero::after {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border: 1px solid rgba(191,211,215,.3);
+  border-radius: 24px;
+  pointer-events: none;
 }
-.admin-top{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:15px;flex-wrap:wrap;
-  border-bottom:1px solid var(--line);padding-bottom:25px;
-}
-.admin-layout{
-  display:grid;grid-template-columns:230px 1fr;
-  gap:25px;margin-top:30px;
-}
-.admin-menu button{
-  display:block;width:100%;text-align:left;
-  padding:15px;background:none;border:0;
-  color:var(--muted);border-bottom:1px solid var(--line);
-}
-.admin-menu button:hover{color:var(--gold)}
-.admin-content{
-  background:var(--panel);border:1px solid var(--line);
-  padding:28px;min-width:0;
-}
-.admin-content h2{margin-top:0}
-.field{margin:18px 0}
-.field label{
-  display:block;color:var(--gold);
-  font-size:12px;margin-bottom:8px;
-}
-.field input,.field textarea,.field select{
-  width:100%;padding:12px;background:#080d13;
-  color:white;border:1px solid var(--line);
-}
-.field textarea{min-height:110px;resize:vertical}
-.action{
-  background:var(--gold);color:#111;border:0;
-  padding:11px 16px;margin:5px 5px 5px 0;
-}
-.secondary{
-  background:transparent;color:var(--gold);
-  border:1px solid var(--gold);padding:10px 15px;
-}
-.danger{background:#743d38;color:white}
-.item-row{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:10px;padding:14px 0;border-bottom:1px solid var(--line);
-}
-.small{font-size:12px;color:var(--muted);line-height:1.7}
-.preview-box{
-  border:1px dashed var(--gold);padding:20px;margin:20px 0;
-}
-.status-draft{color:#e8c477}
-.status-live{color:#9acb9b}
-.image-preview{
-  max-width:100%;max-height:230px;object-fit:contain;
-  display:block;margin-top:12px;
-}
-footer{margin-top:0}
 
-@media(max-width:760px){
-  header{padding:15px}
-  nav{gap:12px}
-  .hero{min-height:550px;padding:70px 7%}
-  .section{padding:55px 6%}
-  .admin-layout{grid-template-columns:1fr}
-  .admin-menu{display:grid;grid-template-columns:1fr 1fr}
-  .admin-content{padding:18px}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(720px, 75%);
+  padding: 130px 0 100px 11%;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.hero-title {
+  font-family: Cinzel, serif;
+  font-size: clamp(48px, 8vw, 105px);
+  line-height: .98;
+  letter-spacing: -3px;
+  margin: 0 0 25px;
+  color: #f2f1ec;
+  text-shadow: 0 5px 30px #000;
+}
+
+.hero-title span {
+  display: block;
+  color: var(--gold-light);
+  font-size: .42em;
+  letter-spacing: 9px;
+  margin-top: 15px;
+}
+
+.hero-description {
+  max-width: 540px;
+  color: #d0d6d6;
+  line-height: 1.9;
+  font-size: 14px;
+  font-weight: 300;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.btn-primary, .btn-outline {
+  padding: 14px 27px;
+  border-radius: 30px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 11px;
+  transition: .25s;
+}
+
+.btn-primary {
+  color: #10151a;
+  background: var(--gold-light);
+  border: 1px solid var(--gold-light);
+}
+
+.btn-primary:hover { background: white; }
+
+.btn-outline {
+  color: white;
+  background: rgba(0,0,0,.15);
+  border: 1px solid rgba(255,255,255,.55);
+}
+
+.btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+.scroll-note {
+  position: absolute;
+  bottom: 45px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #d7d7d1;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+  padding: 110px 8%;
+  background: #0b121a;
+}
+
+.section-heading {
+  font-family: Cinzel, serif;
+  font-size: clamp(28px, 4vw, 48px);
+  color: var(--gold-light);
+  margin: 0 0 15px;
+}
+
+.section-intro {
+  max-width: 650px;
+  color: #aeb6b7;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 42px;
+}
+
+.feature-card {
+  min-height: 230px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  border: 1px solid rgba(201,173,118,.25);
+  background:
+    linear-gradient(0deg, rgba(4,9,14,.95), rgba(4,9,14,.15)),
+    #172330;
+  transition: .3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.feature-card small {
+  color: var(--blue);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.feature-card h3 {
+  font-family: Cinzel, serif;
+  color: #f1e8d4;
+  font-size: 22px;
+  margin: 12px 0 8px;
+}
+
+.feature-card p {
+  color: #aeb6b7;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+/* CODEX / CHARACTER PAGE */
+
+.codex-page {
+  min-height: 100vh;
+  padding-top: 76px;
+  color: #eee;
+  background:
+    radial-gradient(ellipse at 50% 40%, #d2d0c6 0%, #aaa99f 42%, #74756f 100%);
+}
+
+.codex-topline {
+  height: 48px;
+  background: #07090b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4%;
+  color: #a9b1ae;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.codex-topline strong { color: var(--blue); }
+
+.codex-titlebar {
+  text-align: center;
+  padding: 30px 15px 22px;
+  color: #17202a;
+}
+
+.codex-titlebar small {
+  color: #3b7776;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 10px;
+}
+
+.codex-titlebar h1 {
+  font-family: Cinzel, serif;
+  font-size: clamp(27px, 4vw, 42px);
+  font-weight: 500;
+  margin: 8px 0;
+  letter-spacing: 3px;
+}
+
+.codex-layout {
+  display: grid;
+  grid-template-columns: minmax(210px, 27%) minmax(250px, 39%) minmax(260px, 34%);
+  gap: 12px;
+  padding: 0 3.2% 45px;
+  min-height: 620px;
+}
+
+.character-sidebar {
+  background: rgba(9,12,14,.96);
+  border: 1px solid #343a38;
+  padding: 15px 12px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.3);
+  max-height: 690px;
+  overflow-y: auto;
+}
+
+.sidebar-label {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 13px;
+}
+
+.sidebar-label button {
+  flex: 1;
+  padding: 9px 4px;
+  color: #aeb4b1;
+  background: #1a1e20;
+  border: 1px solid #3d4140;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.sidebar-label button.active {
+  color: #56d1bb;
+  border-color: #56d1bb;
+}
+
+.character-search {
+  width: 100%;
+  padding: 11px 12px;
+  margin-bottom: 12px;
+  color: white;
+  background: #14191b;
+  border: 1px solid #454b49;
+  outline: none;
+  font-size: 12px;
+}
+
+.character-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.character-item {
+  width: 100%;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 8px;
+  text-align: left;
+  color: #e8e1d2;
+  background: #090b0d;
+  border: 1px solid #343a38;
+  transition: .2s;
+}
+
+.character-item:hover,
+.character-item.active {
+  border-color: var(--gold);
+  background: #202322;
+}
+
+.character-thumb {
+  width: 55px;
+  height: 58px;
+  flex-shrink: 0;
+  object-fit: cover;
+  background: #323a39;
+  border: 1px solid #68685e;
+}
+
+.character-item span {
+  font-family: "IM Fell English", serif;
+  font-size: 17px;
+}
+
+.character-stage {
+  min-height: 600px;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255,255,255,.6), transparent 65%),
+    linear-gradient(135deg, #aaa99f, #d6d1c3 48%, #8d8d82);
+}
+
+.character-stage::before {
+  content: "BEYOND THE DESERT";
+  position: absolute;
+  top: 25px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: rgba(40,43,39,.15);
+  font-family: Cinzel, serif;
+  font-size: 18px;
+  letter-spacing: 5px;
+}
+
+.character-portrait {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 600px;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,.22));
+}
+
+.portrait-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  min-height: 600px;
+  padding: 30px;
+  color: rgba(34,39,35,.55);
+  font-family: Cinzel, serif;
+  letter-spacing: 3px;
+  line-height: 2;
+}
+
+.character-paper {
+  position: relative;
+  align-self: center;
+  min-height: 500px;
+  margin: 22px 0;
+  padding: 48px 35px;
+  color: var(--paper-ink);
+  background:
+    linear-gradient(rgba(235,229,213,.93), rgba(220,213,196,.96)),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(80,60,30,.04) 4px);
+  border: 8px double rgba(92,79,58,.35);
+  box-shadow: 0 15px 30px rgba(0,0,0,.22);
+}
+
+.character-paper::before,
+.character-paper::after {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  border: 1px solid rgba(83,70,50,.55);
+}
+
+.character-paper::before {
+  top: 9px; left: 9px;
+  border-right: 0; border-bottom: 0;
+}
+
+.character-paper::after {
+  right: 9px; bottom: 9px;
+  border-left: 0; border-top: 0;
+}
+
+.paper-category {
+  color: #52716a;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.paper-name {
+  font-family: "IM Fell English", serif;
+  font-size: clamp(27px, 3vw, 38px);
+  text-align: center;
+  font-weight: 400;
+  margin: 12px 0 18px;
+}
+
+.paper-rule {
+  width: 70%;
+  height: 1px;
+  margin: 0 auto 22px;
+  background: rgba(62,53,40,.5);
+}
+
+.paper-description {
+  font-family: "IM Fell English", serif;
+  font-size: 17px;
+  line-height: 1.65;
+  text-align: justify;
+  white-space: pre-line;
+}
+
+.paper-meta {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(62,53,40,.3);
+  font-size: 11px;
+  line-height: 2;
+  color: #5e584d;
+}
+
+.empty-note {
+  color: #aaa;
+  font-size: 12px;
+  padding: 15px 5px;
+}
+
+/* OTHER PAGES */
+
+.archive-page {
+  min-height: 100vh;
+  padding: 145px 8% 80px;
+  background:
+    linear-gradient(rgba(5,10,15,.9), rgba(5,10,15,.96)),
+    url("images/archive-bg.jpg") center/cover fixed;
+}
+
+.archive-page h1 {
+  font-family: Cinzel, serif;
+  color: var(--gold-light);
+  font-size: clamp(34px, 5vw, 58px);
+}
+
+.archive-placeholder {
+  max-width: 700px;
+  color: #b9c0bf;
+  line-height: 1.9;
+}
+
+.shop-message {
+  margin-top: 35px;
+  padding: 35px;
+  border: 1px solid rgba(201,173,118,.4);
+  color: var(--gold-light);
+  font-family: Cinzel, serif;
+  letter-spacing: 4px;
+  text-align: center;
+}
+
+/* FOOTER */
+
+.footer {
+  padding: 35px 8%;
+  background: #05080c;
+  color: #77817f;
+  border-top: 1px solid rgba(201,173,118,.2);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.footer strong {
+  color: var(--gold);
+  font-family: Cinzel, serif;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+  .codex-layout {
+    grid-template-columns: 230px 1fr;
+  }
+  .character-paper {
+    grid-column: 1 / -1;
+    min-height: auto;
+    margin: 10px 0 20px;
+  }
+  .character-stage, .character-portrait,
+  .portrait-placeholder { min-height: 520px; }
+}
+
+@media (max-width: 700px) {
+  .topbar { height: 65px; padding: 0 5%; }
+  .menu-toggle { display: block; }
+  .nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    flex-direction: column;
+    align-items: stretch;
+    background: #080e15;
+    border-bottom: 1px solid #34414a;
+  }
+  .nav.open { display: flex; }
+  .nav button { padding: 12px; text-align: left; }
+  .admin-link { display: none; }
+
+  .home-hero { min-height: 850px; background-position: 58% center; }
+  .hero-content { width: 90%; padding: 100px 0 80px 8%; }
+  .hero-title { font-size: 55px; }
+  .hero-title span { letter-spacing: 5px; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .section { padding: 75px 7%; }
+
+  .codex-topline { padding: 0 5%; font-size: 8px; }
+  .codex-layout {
+    display: flex;
+    flex-direction: column;
+    padding: 0 4% 35px;
+  }
+  .character-sidebar { max-height: 330px; }
+  .character-stage { min-height: 430px; }
+  .character-portrait, .portrait-placeholder { min-height: 430px; }
+  .character-paper { padding: 35px 25px; }
+  .paper-description { font-size: 16px; }
+  .footer { flex-direction: column; }
 }
 </style>
 </head>
 
 <body>
 
-<header id="siteHeader">
-  <div class="logo" id="siteLogo">BEYOND THE DESERT</div>
-  <nav id="mainNav"></nav>
+<header class="topbar">
+  <a class="brand" href="#" onclick="showPage('home');return false;">
+    BEYOND THE DESERT
+  </a>
+
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+  <nav class="nav" id="mainNav">
+    <button class="active" data-page="home" onclick="showPage('home')">Trang chủ</button>
+    <button data-page="characters" onclick="showPage('characters')">Nhân vật</button>
+    <button data-page="creatures" onclick="showPage('creatures')">Quái vật cổ</button>
+    <button data-page="history" onclick="showPage('history')">Lịch sử</button>
+    <button data-page="map" onclick="showPage('map')">Map</button>
+    <button data-page="shop" onclick="showPage('shop')">Shop</button>
+  </nav>
+
+  <button class="admin-link" onclick="alert('Khu vực đăng nhập Admin sẽ được kết nối ở bước tiếp theo.')">
+    ADMIN LOGIN
+  </button>
 </header>
 
-<main id="publicSite">
-  <section id="homePage" class="page">
-    <div class="hero" id="heroSection">
-      <div class="hero-content">
-        <div class="eyebrow" id="heroEyebrow">AN ANCIENT WORLD • A LOST TRUTH</div>
-        <h1 id="heroTitle">BEYOND<br>THE DESERT</h1>
-        <p id="heroDescription">
-          Có những bí mật đã ngủ yên dưới lớp cát hàng nghìn năm.
-          Một hành trình bắt đầu từ sa mạc, nơi những dấu tích cổ xưa
-          dẫn lối đến sự thật nằm ngoài thế giới mà con người từng biết.
-        </p>
-        <button class="gold-button" id="heroButton" onclick="showPage('characters')">
-          KHÁM PHÁ THẾ GIỚI
+<!-- HOME -->
+<main id="home" class="page active">
+  <section class="home-hero">
+    <div class="hero-content">
+      <div class="eyebrow">An archive of a forgotten world</div>
+
+      <h1 class="hero-title">
+        BEYOND
+        <span>THE DESERT</span>
+      </h1>
+
+      <p class="hero-description">
+        Beyond the endless sea of sand lies a truth buried beneath
+        forgotten ages. Follow the traces of those who dared to cross
+        the desert, and discover what remains beyond the known world.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('characters')">
+          Khám phá thế giới
+        </button>
+        <button class="btn-outline" onclick="showPage('history')">
+          Đọc tư liệu
         </button>
       </div>
     </div>
 
-    <section class="section">
-      <div class="section-heading">
-        <div class="eyebrow">THE WORLD ARCHIVE</div>
-        <h2 id="introTitle">Kho lưu trữ thế giới</h2>
-        <p id="introDescription">
-          Một nơi ghi chép những con người, sinh vật, vùng đất
-          và dấu tích của một nền văn minh đã bị thời gian vùi lấp.
-        </p>
-      </div>
-      <div class="cards" id="featuredCards"></div>
-    </section>
+    <div class="scroll-note">SCROLL TO EXPLORE　↓</div>
   </section>
 
-  <section id="categoryPage" class="page section hidden"></section>
-  <section id="detailPage" class="page section hidden"></section>
+  <section class="section">
+    <div class="eyebrow">The world archive</div>
+    <h2 class="section-heading">Những điều bị chôn vùi</h2>
+    <p class="section-intro">
+      Một thế giới cổ xưa được ghi chép qua con người, sinh vật,
+      những nền văn minh đã biến mất và các vùng đất chưa từng được
+      đặt chân tới.
+    </p>
 
-  <section id="shopPage" class="page hidden">
-    <div class="shop">
-      <div class="eyebrow">BEYOND THE DESERT COLLECTION</div>
-      <h2>THE SHOP</h2>
-      <p>ĐANG CẬP NHẬT</p>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <small>01 — The people</small>
+        <h3>Nhân vật</h3>
+        <p>Những số phận cùng bước đi trên hành trình vượt qua sa mạc.</p>
+        <button class="btn-outline" onclick="showPage('characters')">Mở hồ sơ</button>
+      </article>
+
+      <article class="feature-card">
+        <small>02 — The unknown</small>
+        <h3>Quái vật cổ</h3>
+        <p>Những sinh vật khổng lồ và bí ẩn ẩn sâu trong thế giới.</p>
+        <button class="btn-outline" onclick="showPage('creatures')">Khám phá</button>
+      </article>
+
+      <article class="feature-card">
+        <small>03 — The past</small>
+        <h3>Lịch sử</h3>
+        <p>Dấu tích của những thời đại mà con người đã lãng quên.</p>
+        <button class="btn-outline" onclick="showPage('history')">Đọc tư liệu</button>
+      </article>
     </div>
   </section>
 </main>
 
-<footer id="siteFooter">BEYOND THE DESERT — THE WORLD ARCHIVE</footer>
-
-<section id="adminPanel" class="hidden">
-  <div class="admin-top">
-    <div>
-      <div class="eyebrow">WORLD ARCHIVE MANAGEMENT</div>
-      <h2>TRUNG TÂM QUẢN TRỊ</h2>
-      <p class="small">Chỉnh sửa website, lưu bản nháp và xuất bản khi sẵn sàng.</p>
-    </div>
-    <div>
-      <button class="secondary" onclick="previewDraft()">XEM TRƯỚC BẢN NHÁP</button>
-      <button class="action" onclick="publishDraft()">PUBLISH</button>
-      <button class="secondary" onclick="closeAdmin()">VỀ WEBSITE</button>
-    </div>
+<!-- CHARACTER CODEX -->
+<section id="characters" class="page codex-page">
+  <div class="codex-topline">
+    <span>THE WORLD ARCHIVE</span>
+    <span><strong>CODEX</strong>　/　PEOPLE</span>
+    <span>BEYOND THE DESERT</span>
   </div>
 
-  <div class="admin-layout">
-    <aside class="admin-menu">
-      <button onclick="adminTab('appearance')">Giao diện & Trang chủ</button>
-      <button onclick="adminTab('content')">Quản lý nội dung</button>
-      <button onclick="adminTab('categories')">Danh mục</button>
-      <button onclick="adminTab('navigation')">Thanh điều hướng</button>
-      <button onclick="adminTab('history')">Trạng thái xuất bản</button>
+  <div class="codex-titlebar">
+    <small>Archive of the known world</small>
+    <h1>CHARACTER CODEX</h1>
+  </div>
+
+  <div class="codex-layout">
+    <aside class="character-sidebar">
+      <div class="sidebar-label">
+        <button class="active">People</button>
+        <button onclick="alert('Phân loại phe phái sẽ được bổ sung.')">Factions</button>
+        <button onclick="showPage('creatures')">Monsters</button>
+      </div>
+
+      <input
+        class="character-search"
+        id="characterSearch"
+        type="search"
+        placeholder="Tìm kiếm nhân vật..."
+        oninput="filterCharacters()"
+      >
+
+      <div class="character-list" id="characterList"></div>
     </aside>
-    <div class="admin-content" id="adminContent"></div>
+
+    <div class="character-stage" id="characterStage">
+      <div class="portrait-placeholder">
+        SELECT A CHARACTER<br>
+        TO OPEN THEIR RECORD
+      </div>
+    </div>
+
+    <article class="character-paper">
+      <div class="paper-category" id="characterCategory">PERSONAL RECORD</div>
+      <h2 class="paper-name" id="characterName">The Unknown</h2>
+      <div class="paper-rule"></div>
+
+      <div class="paper-description" id="characterDescription">
+        Select a name from the archive to reveal the available records.
+        <br><br>
+        Some stories have not yet been written.
+      </div>
+
+      <div class="paper-meta" id="characterMeta">
+        ARCHIVE STATUS: UNRECORDED<br>
+        CLASSIFICATION: UNKNOWN
+      </div>
+    </article>
   </div>
 </section>
 
-  
+<!-- CREATURES -->
+<section id="creatures" class="page archive-page">
+  <div class="eyebrow">Bestiary of the ancient world</div>
+  <h1>QUÁI VẬT CỔ</h1>
+  <p class="archive-placeholder">
+    Những sinh vật tồn tại từ trước khi lịch sử được ghi chép.
+    Hồ sơ, hình minh họa và phân loại sẽ được cập nhật tại đây.
+  </p>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="page archive-page">
+  <div class="eyebrow">Fragments of forgotten ages</div>
+  <h1>LỊCH SỬ HÌNH THÀNH</h1>
+  <p class="archive-placeholder">
+    Những ghi chép về nguồn gốc thế giới, các nền văn minh cổ
+    và những sự kiện đã bị thời gian vùi lấp.
+  </p>
+</section>
+
+<!-- MAP -->
+<section id="map" class="page archive-page">
+  <div class="eyebrow">Beyond the known lands</div>
+  <h1>BẢN ĐỒ THẾ GIỚI</h1>
+  <p class="archive-placeholder">
+    Bản đồ các vùng đất, địa danh, hành trình và những khu vực
+    chưa được khám phá.
+  </p>
+</section>
+
+<!-- SHOP -->
+<section id="shop" class="page archive-page">
+  <div class="eyebrow">The official collection</div>
+  <h1>THE SHOP</h1>
+  <div class="shop-message">ĐANG CẬP NHẬT</div>
+</section>
+
+<footer class="footer">
+  <strong>BEYOND THE DESERT</strong>
+  <span>AN ARCHIVE OF A FORGOTTEN WORLD</span>
+  <span>© BEYOND THE DESERT</span>
+</footer>
+
+<script>
+const characters = [
+  {
+    id: "rashid",
+    name: "Rashid",
+    category: "PERSONAL RECORD",
+    image: "images/characters/rashid.jpg",
+    description: "Hồ sơ nhân vật đang được biên soạn. Những ghi chép về hành trình và quá khứ sẽ được cập nhật tại đây.",
+    meta: "ARCHIVE STATUS: DRAFT\nCLASSIFICATION: CHARACTER"
+  },
+  {
+    id: "nisik",
+    name: "Nisik",
+    category: "PERSONAL RECORD",
+    image: "images/characters/nisik.jpg",
+    description: "Hồ sơ nhân vật đang được biên soạn. Những ghi chép về hành trình và quá khứ sẽ được cập nhật tại đây.",
+    meta: "ARCHIVE STATUS: DRAFT\nCLASSIFICATION: CHARACTER"
+  },
+  {
+    id: "noah",
+    name: "Noah",
+    category: "PERSONAL RECORD",
+    image: "images/characters/noah.jpg",
+    description: "Hồ sơ nhân vật đang được biên soạn. Những ghi chép về hành trình và quá khứ sẽ được cập nhật tại đây.",
+    meta: "ARCHIVE STATUS: DRAFT\nCLASSIFICATION: CHARACTER"
+  },
+  {
+    id: "yasir",
+    name: "Yasir",
+    category: "PERSONAL RECORD",
+    image: "images/characters/yasir.jpg",
+    description: "Hồ sơ nhân vật đang được biên soạn. Những ghi chép về hành trình và quá khứ sẽ được cập nhật tại đây.",
+    meta: "ARCHIVE STATUS: DRAFT\nCLASSIFICATION: CHARACTER"
+  }
+];
+
+function renderCharacterList(list = characters) {
+  const container = document.getElementById("characterList");
+  container.innerHTML = "";
+
+  if (!list.length) {
+    container.innerHTML = '<div class="empty-note">Không tìm thấy nhân vật.</div>';
+    return;
+  }
+
+  list.forEach((character, index) => {
+    const button = document.createElement("button");
+    button.className = "character-item";
+    button.innerHTML = `
+      <img class="character-thumb" src="${character.image}"
+           alt="${character.name}"
+           onerror="this.style.visibility='hidden'">
+      <span>${character.name}</span>
+    `;
+    button.addEventListener("click", () => selectCharacter(character.id));
+    container.appendChild(button);
+  });
+}
+
+function selectCharacter(id) {
+  const character = characters.find(item => item.id === id);
+  if (!character) return;
+
+  document.getElementById("characterCategory").textContent = character.category;
+  document.getElementById("characterName").textContent = character.name;
+  document.getElementById("characterDescription").textContent = character.description;
+  document.getElementById("characterMeta").innerHTML =
+    character.meta.replace(/\n/g, "<br>");
+
+  const stage = document.getElementById("characterStage");
+  stage.innerHTML = "";
+
+  const image = document.createElement("img");
+  image.className = "character-portrait";
+  image.src = character.image;
+  image.alt = character.name;
+
+  image.onerror = () => {
+    stage.innerHTML = `
+      <div class="portrait-placeholder">
+        PORTRAIT NOT FOUND<br>
+        ${character.name.toUpperCase()}<br>
+        <small>Place the character image in the images/characters folder.</small>
+      </div>
+    `;
+  };
+
+  stage.appendChild(image);
+
+  document.querySelectorAll(".character-item").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.textContent.trim() === character.name
+    );
+  });
+}
+
+function filterCharacters() {
+  const keyword = document.getElementById("characterSearch")
+    .value.toLowerCase().trim();
+
+  const filtered = characters.filter(character =>
+    character.name.toLowerCase().includes(keyword)
+  );
+
+  renderCharacterList(filtered);
+}
+
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  const page = document.getElementById(pageId);
+  if (page) page.classList.add("active");
+
+  document.querySelectorAll(".nav button").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === pageId);
+  });
+
+  document.getElementById("mainNav").classList.remove("open");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function toggleMenu() {
+  document.getElementById("mainNav").classList.toggle("open");
+}
+
+renderCharacterList();
+</script>
+
 <script>
 /* =====================================
    BEYOND THE DESERT — WEBSITE DATA
